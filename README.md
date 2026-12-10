@@ -2,7 +2,7 @@
 
 **A youth online-safety site for ages 13–24 in Singapore, built for PROID (IMDA's youth online-safety brief).**
 
-Credits: Aden, Donovan, Eden, Teng Reng, Yao Xiang
+Credits: Aden, Donovan, Eden, Teng Ren, Yao Xiang
 
 Guardline does three things:
 
