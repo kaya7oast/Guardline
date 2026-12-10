@@ -278,7 +278,7 @@ a.gcard:focus-visible{outline:3px solid var(--t4);outline-offset:3px}
       <div class="flgrid">
         <div>
           <h1 class="fltitle">Flag<span>le</span></h1>
-          <p style="font-size:18px;max-width:46ch">Three messages a day, from easy to hard. Tap the parts that are red flags. Each message hides two to five.</p>
+          <p style="font-size:18px;max-width:46ch">Three messages a day, from easy to hard, written the way real scammers write: polite, polished and believable. Each is based on a tactic from Singapore Police Force advisories. Tap the parts that give it away.</p>
           <ul class="mute" style="padding-left:20px;margin:0 0 20px">
             <li>Tap a phrase, not single words.</li>
             <li>Wrong taps cost a life. You get three per message.</li>
@@ -289,7 +289,7 @@ a.gcard:focus-visible{outline:3px solid var(--t4);outline-offset:3px}
         </div>
         <div class="phonef" aria-hidden="true">
           <div class="ph-top"><div class="ph-av" style="background:var(--t1)">?</div><div><b>Unknown sender</b><small>today</small></div></div>
-          <div class="ph-body"><div class="bub">Hi! <b style="background:var(--t3);color:#fff;border-radius:6px;padding:3px 4px;font-weight:600">Earn $300/day</b> just liking videos 😊 <span style="background:#ffd6db;border-radius:6px;padding:3px 4px">and get your</span> first task…</div></div>
+          <div class="ph-body"><div class="bub">ParcelGo: We attempted to deliver your parcel today. Update your address: <b style="background:var(--t3);color:#fff;border-radius:6px;padding:3px 4px;font-weight:600">parcelgo.sg-redelivery.com</b> <span style="background:#ffd6db;border-radius:6px;padding:3px 4px">Reply STOP to opt out</span></div></div>
         </div>
       </div>
     </div>
@@ -400,6 +400,17 @@ a.gcard:focus-visible{outline:3px solid var(--t4);outline-offset:3px}
 .boss .flgrid{grid-template-columns:minmax(0,1.75fr) minmax(0,1fr)}
 @media(max-width:860px){.boss .flgrid{grid-template-columns:minmax(0,1fr)}}
 .bframe{max-width:none}
+.bframe.f-phone{max-width:400px;margin:0 auto;border-radius:38px;border:10px solid #0d0d10;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.bframe.f-phone .bsim{font-size:11px}
+.ph-stat{display:flex;justify-content:space-between;padding:6px 18px;font:600 12px system-ui,sans-serif;color:#1c1f24;background:#fff}
+.bframe.f-phone .bbar{padding:6px 8px}.bframe.f-phone .bbar .dotz{display:none}
+.bframe.f-phone .bpage{min-height:540px;max-height:72vh;overflow-y:auto}
+.bpage [data-f]{cursor:pointer;border-radius:4px}
+.bpage input:not([type=radio]):not([type=checkbox]){background:#fff;color:#1c1f24}
+.bpage button{color:#1c1f24}
+.burl{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bpage [data-f]:hover,.burl [data-f]:hover{background:rgba(31,63,209,.08)}
+.bpage [data-f]:focus-visible,.burl [data-f]:focus-visible{outline:3px solid var(--t4);outline-offset:2px}
 .btrack{display:flex;gap:16px;flex-wrap:wrap;background:rgba(255,255,255,.08);border-radius:10px;padding:8px 12px;font-size:14px;margin:8px 0}
 .bpage [data-bf],.bpage [data-bp],.burl [data-bf]{cursor:pointer;border-radius:6px;transition:background .15s}
 .bpage [data-bf]:hover,.bpage [data-bp]:hover,.burl [data-bf]:hover{background:rgba(31,63,209,.08)}
@@ -456,15 +467,17 @@ a.gcard:focus-visible{outline:3px solid var(--t4);outline-offset:3px}
 .sn-cols b{display:block;color:#fff;margin-bottom:4px}.sn-cols span{display:block}
 .sn-copy{display:inline-block;color:#8d95a5}
 </style>
+<style id="bstyle"></style>
 <div class="band boss" id="g-boss" hidden>
   <div class="flwrap">
     <a class="back" href="#play">← All games</a>
     <div id="bstart"></div>
     <div id="bplay" hidden>
       <div class="flgrid">
-        <div class="bframe">
+        <div class="bframe" id="bframe">
           <div class="bsim" role="note">TRAINING SIMULATION · Nothing you type here is sent or saved</div>
-          <div class="bbar"><span class="dotz" aria-hidden="true"><i></i><i></i><i></i></span><div class="burl" id="burl"></div></div>
+          <div class="ph-stat" id="bstat" aria-hidden="true" hidden><b>9:41</b><span>▂▄▆ 5G 82%</span></div>
+          <div class="bbar" id="bbar"><span class="dotz" aria-hidden="true"><i></i><i></i><i></i></span><div class="burl" id="burl"></div></div>
           <div class="bpage" id="bpage"></div>
         </div>
         <div>

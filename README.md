@@ -89,6 +89,7 @@ Games are the hook and the "booster". Reporting and help are the safety net. Con
 - **Answers:** these are matched with spelling slips allowed. With the backend, the **answer lists stay on the server** so they can't be read from the page, and an optional AI check accepts sensible answers that aren't on the list yet.
 
 #### Flagle (the calm one)
+- **Written like real scams:** polite, polished and believable, with real-looking reference numbers and processes, because that's how genuine scams look. Each of the 15 messages is based on a tactic from SPF or ScamShield advisories: parcel texts that ask you to "Reply Y" to turn links on, task-scam jobs that pay you S$10 first, copycat creator giveaways, fake mods with login QR codes, fake buyers, bank alerts that give you a number to call, seafood-ad malware apps, WhatsApp code theft, fake officers, ticket resale and money mules.
 - **How it plays:** 3 chat messages a day (easy, medium, hard) arrive bubble by bubble, like a real chat. Tap the phrases that are red flags, including in the sender's profile line ("Account created 2 days ago"). Three lives per message, no timer.
 - **Decoys:** each message has harmless bits that *look* alarming ("Reply STOP to opt out"). Tapping one costs a life and tells you why it's fine.
 - **Why no timer:** it sits next to Reportle's fast game as the careful-reading one.
@@ -98,13 +99,24 @@ Games are the hook and the "booster". Reporting and help are the safety net. Con
 #### Real or fake? (a different skill)
 - **How it plays:** two versions of the same screen sit side by side: a text from a courier, a bank email, a login page, a listing, a DM, a job post. Step 1 is picking the fake. Step 2 is circling the differences that give it away.
 - **Why comparison:** in real life you often *can* compare: your bank's real emails, the real courier's texts. It trains noticing differences instead of treating everything as suspicious.
-- **The genuine one is properly genuine:** its own domain, a personal greeting, no urgency. All brands are made up ("SGBank (example)").
+- **The fake is polished too:** same names, amounts and reference numbers as the genuine one. Only a few details give it away: an iMessage from an email address instead of the courier's sender name, a bank's name at the *start* of a longer address, a copycat handle with one extra underscore, a hotline number in the message, "no fees" job ads that move you to Telegram. All brands are made up ("SGBank (example)").
 
-#### Boss level (weekly)
-- **How it plays:** a pretend online shop inside a fake browser frame, with a header, search, product page, checkout and a "verify your order" page. You click through like a real shopper and tap every trick: the look-alike address, the countdown, the self-made "Verified" badge, identical reviews all posted today, "bank transfer only", the OTP request.
-- **Unlocking:** it unlocks after 3 days of play.
-- **Safety rules:** a permanent "Training simulation" banner, and nothing typed is ever sent or saved. Typing a password, card number or OTP **ends the level immediately** with "This is where your details would be stolen."
-- **Hosting:** the fake site is never hosted as its own page, and it uses a fictional brand only.
+#### Boss level (weekly, open to everyone from day one)
+- **What it is:** a **realistic mock-up of a scam that has been reported in Singapore**, rebuilt with made-up brands from the tactics in Singapore Police Force advisories. It looks and feels like the real thing, inside a phone or browser frame. One level a week, the same for everyone, and it resets every Monday.
+- **The five levels so far:**
+
+  | Level | What you click through | Based on |
+  |---|---|---|
+  | ShopNova sale | A fake online shop from a social media ad: countdown, self-made "Verified" badge, identical reviews, bank-transfer-only checkout, an OTP request | SPF advisory on phishing via fake ads (Sep 2024) |
+  | The keen buyer | A marketplace chat with a "buyer" who has "already paid", a fake payment email, a fake bank page, and an OTP message that actually says *add payee and send S$1,980* | SPF advisory on fake buyers on online marketplaces (Feb 2025) |
+  | The officer on the call | A chat-app video call from "the bank", handed over to a fake police inspector with a warrant, a "safety account", secrecy, an .apk link, then a banking-app transfer screen | SPF advisory on government official impersonation via WhatsApp calls (Aug 2025) |
+  | The anniversary giveaway | A copycat café page's giveaway post with planted "I got mine!" comments, a 9-day-old page, a "delivery fee" DM and a claim page with a hidden subscription | SPF advisory on lucky draw scams (Jul 2026) |
+  | The "leaked" interview | A cloned news site with a deepfake minister video pushing an "AI trading platform", then a sign-up and deposit page with an "account manager" | SPF advisory on investment scams using fake ads with office holders (Apr 2025) |
+
+- **How it plays:** use it like the real thing. Buttons and links move you on; tap anything that gives it away (the address, a name, a number, a sentence). Tapping something normal costs a life.
+- **Safety rules:** a permanent "Training simulation" banner, and nothing typed is ever sent or saved. Typing a password, PIN, card number or OTP **ends the level immediately** with "This is where your … would have been stolen."
+- **Hosting:** the mock-ups are never hosted as their own pages, use fictional brands and people only, and each level links to the advisory it's based on.
+- **Demo mode:** the other levels can be played as practice (not counted), handy for presentations.
 
 #### Coming soon
 Scamdle (name the scam type in 6 guesses) and Stat guess (slide to guess a real Singapore statistic). These are cards only for now.
@@ -231,7 +243,7 @@ Players write Reportle traps, Flagle messages and Real or fake? pairs, and can *
 | `traps.js` | Reportle traps (demo mode only; in backend mode answers stay on the server) |
 | `flags.js` | Flagle messages |
 | `pairs.js`, `img/pairs/` | Real or fake? pairs. Generated by `scripts/make_pairs.py` |
-| `boss.js` | Boss levels |
+| `boss.js` | Boss levels: realistic HTML mock-ups, one per week |
 | `supabase/functions/_shared/match.js` | Answer matching, daily pick and tiers, shared by the page and the server |
 | `supabase/migrations/` | Database tables, access rules, storage, staff and event functions |
 | `supabase/functions/check-answer/` | Server-side Reportle checking and the optional AI check |
@@ -350,7 +362,7 @@ Then open `http://localhost:8765`. No install needed.
 - Each element can have a `real` and a `fake` version, and flagged fake elements become the differences.
 - It writes both pictures and `pairs.js` together, cropped, so the hotspots always match.
 
-**Boss level** (`boss.js`): pages made of blocks, and any block with `flag` is a red flag. Fictional brand only, every field fake.
+**Boss level** (`boss.js`): each level has a frame (`browser` or `phone`), pages of HTML, and a `flags` map. Mark a red flag in the HTML with `data-f="key"`, move between pages with `data-go="page"` (`PAY` ends the level), and mark sensitive inputs with `data-kind="password|pin|card|otp"`. Give each level a `source` (the advisory it's based on). Fictional brands and people only, every field fake.
 
 ---
 
@@ -371,6 +383,8 @@ Then open `http://localhost:8765`. No install needed.
 - e-Enfance (France's 3018): https://e-enfance.org/wp-content/uploads/2026/07/Synthese-RDT-Anglais.pdf
 - YouTube Priority Flagger program: https://support.google.com/youtube/answer/7554338
 - IMDA Digital for Life, the four actions: https://www.digitalforlife.gov.sg/online-safety
+- SPF Annual Scam and Cybercrime Brief 2025: https://www.police.gov.sg/-/media/SPF/Advisories/Scams/Annual-Scam-and-Cybercrime-Brief-2025.pdf
+- SPF advisories behind the game content: fake buyers on marketplaces https://www.police.gov.sg/media-hub/news/2025/02/20250212_police_advisory_on-phishing_scams_involving_fake_buyers_on_online_marketplaces · job scams https://www.police.gov.sg/media-hub/news/2025/11/20251124_police_advisory_on_job_scams_involving_performing_tasks_on_online_platforms · government official impersonation https://www.police.gov.sg/media-hub/news/2025/08/20250822_police_advisory_on_government_official_impersonation_scams_involving_whatsapp_calls · investment scams https://www.police.gov.sg/media-hub/news/2025/04/20250420_police_advisory_on_investment_scams · parcel phishing https://www.police.gov.sg/media-hub/news/2024/20241122_police_advisory_on_increase_of_parcel_delivery_phishing_scams · WhatsApp takeover https://www.police.gov.sg/media-hub/news/2025/11/20251112_police_advisory_on_new_variant_of_whatsapp_account_takeover_scam · malware from ads https://www.police.gov.sg/media-hub/news/2024/09/20240917_police_advisory_on_malware_spread_through_fraudulent_facebook_posting · lucky draws https://www.police.gov.sg/media-hub/news/2026/07/20260731_police_advisory_on_lucky_draw_scam · concert tickets https://www.police.gov.sg/media-hub/news/2025/12/20251215_police_advisory_on_scams_involving_the_sale_of_concert_tickets
 - SCWO, online harms and SHECARES contacts: https://www.scwo.org.sg/advocacy-research/act-against-violence/online-harms
 
 Full research write-up: "Guardline research: helpers, safeguarding, reporting and games" (Dec 2026).

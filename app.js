@@ -145,15 +145,15 @@ function renderHub(){
     card('#play/reportle', [' env', '<div class="mini-pw"><i style="color:var(--t0)">Pay</i><i style="color:var(--t3)">Bl0ck</i><i style="color:var(--t5)">R3p!</i></div>'], 'Reportle',
       'Seven traps, 25 seconds each. Rare correct answers build a stronger password.',
       r ? 'Done · ' + r.score + '/700' : 'Not played yet', rs.cur) +
-    card('#play/flagle', [' fl-art', '<div class="mini-bub">Hi! <b>Earn $300/day</b> just liking videos. <s>first task</s></div>'], 'Flagle',
-      'Tap the red flags hiding in three messages. No timer, three lives each.',
+    card('#play/flagle', [' fl-art', '<div class="mini-bub">Update your address: <b>parcelgo.sg-redelivery.com</b> <s>Reply STOP to opt out</s></div>'], 'Flagle',
+      'Real scam messages, written the way scammers actually write them. Tap the red flags. Three lives each.',
       f && f.done ? 'Done · ' + fsum.f + '/' + fsum.n + ' flags' + (fsum.s ? ' · ★' + fsum.s : '') : f ? 'In progress · ' + f.res.length + '/3' : 'Not played yet', fs.cur) +
     card('#play/realfake', [' rf-art', '<div class="mini-rf"><span>A</span><span class="f">B · FAKE</span></div>'], 'Real or fake?',
       'Two versions of the same screen. Spot the fake, then circle what gives it away.',
       xs && xs.done ? 'Done · ' + xs.res.filter(r => r.pick).length + '/' + xs.res.length + ' fakes spotted' : xs ? 'In progress' : 'Not played yet', streak(fdDone(store.get('xdays', {}))).cur) +
-    card('#play/boss', [' boss-art', '<div class="mini-pw" style="font-family:var(--body);font-size:14px;box-shadow:none">🔒 shopnova-deals.shop-sg.co</div>'], 'Boss level',
-      'A pretend shop to click through. Spot every trick before you pay. New each week.',
-      (store.get('bdays', {})[weekKey()] || {}).done ? 'Done this week' : bossUnlocked() ? 'Unlocked' : 'Unlocks after 3 days of play', 0) +
+    card('#play/boss', [' boss-art', '<div class="mini-pw" style="font-family:var(--body);font-size:14px;box-shadow:none">🔒 sgbank.payouts-secure.com</div>'], 'Boss level',
+      'Realistic mock-ups of real reported scams: fake shops, bank pages, giveaways, cloned news. New every Monday.',
+      (store.get('bdays', {})[weekKey()] || {}).done ? 'Done this week' : 'This week: ' + (bossOfWeek() || {}).name, 0) +
     soon('<div class="soonart"><i></i><i></i><i></i><i></i><i></i><i></i></div>', 'Scamdle', 'Name the scam type in six guesses. Each clue makes it easier.') +
     soon('<div class="slide" aria-hidden="true"></div>', 'Stat guess', 'Slide to guess a real Singapore online-safety statistic.');
 }
@@ -724,7 +724,7 @@ function renderProgress(){
   // Today
   const bossDone = !!(bd[weekKey()] || {}).done;
   $('#pg-today').innerHTML = [['reportle', 'Reportle', doneToday('reportle')], ['flagle', 'Flagle', doneToday('flagle')], ['realfake', 'Real or fake?', doneToday('realfake')], ['boss', 'This week\'s boss level', bossDone]]
-    .map(([k,l,ok]) => `<li class="${ok ? 'ok' : ''}"><span class="tick" aria-hidden="true">${ok ? '✓' : ''}</span>${ok ? `<span>${l}</span><span class="mute small">done</span>` : `<a href="#play/${k}">${l}</a><span class="mute small">${k === 'boss' && !bossUnlocked() ? 'unlocks after 3 days' : 'not played'}</span>`}</li>`).join('') +
+    .map(([k,l,ok]) => `<li class="${ok ? 'ok' : ''}"><span class="tick" aria-hidden="true">${ok ? '✓' : ''}</span>${ok ? `<span>${l}</span><span class="mute small">done</span>` : `<a href="#play/${k}">${l}</a><span class="mute small">not played</span>`}</li>`).join('') +
     (SET_ORDER.some(g => !doneToday(g)) ? '<li><button class="btn sm" data-setnext>Play today\'s set</button></li>' : '<li><a class="btn sm ghost" href="#play/set">Your set card</a></li>');
   // Skills: accuracy per action across all games
   const sk = skillStats();
@@ -754,7 +754,7 @@ function renderProgress(){
       strip(fk.slice(-7).map(k => { const r = fd[k].res; return {c:frac(r.reduce((a,x) => a + x.f, 0), r.reduce((a,x) => a + x.n, 0)), t:k}; })), ''],
     ['Real or fake?', '#play/realfake', xres.length ? `${picks}/${xres.length}<small> fakes spotted</small>` : '–', xres.length ? `${xf} of ${xn} differences found` : 'Not played yet',
       strip(xk.slice(-7).map(k => { const r = xd[k].res; return {c:frac(r.reduce((a,x) => a + x.f + (x.pick ? 1 : 0), 0), r.reduce((a,x) => a + x.n + 1, 0)), t:k}; })), ''],
-    ['Boss level', '#play/boss', bres.length ? `${cleared}/${bres.length}<small> cleared</small>` : '–', bres.length ? 'A level is cleared when you find every red flag' : bossUnlocked() ? 'Unlocked: give it a go' : 'Unlocks after 3 days of play',
+    ['Boss level', '#play/boss', bres.length ? `${cleared}/${bres.length}<small> cleared</small>` : '–', bres.length ? 'A level is cleared when you find every red flag' : 'This week: ' + (bossOfWeek() || {}).name,
       strip(bk.slice(-7).map(k => ({c:frac(bd[k].res[0].f, bd[k].res[0].n), t:'Week of ' + k}))), '']
   ].map(([h, link, big, sub, st, extra]) => `<a class="card gc" href="${link}"><h3>${h}</h3><div class="big">${big}</div><div class="small mute">${sub}</div>${st}${extra}</a>`).join('');
   // Badges, grouped, with progress where it can be measured
@@ -778,113 +778,108 @@ $('#pg-review').onclick = () => {
   $('#pg-flashx').onclick = () => $('#pg-flash').innerHTML = '';
 };
 
-/* ============ Boss level: fake website walkthrough ============ */
+/* ============ Boss level: realistic scam mock-ups ============ */
+// One level a week (resets every Monday), the same for everyone, open to all from day one.
 const weekKey = () => { const d = new Date(); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return dayKey(d); };
 const bossOfWeek = () => (window.BOSS || [])[hash(weekKey()) % Math.max(1, (window.BOSS || []).length)];
-const playDays = () => new Set([...Object.keys(store.get('days', {})), ...Object.keys(fdDone(store.get('fdays', {}))), ...Object.keys(fdDone(store.get('xdays', {})))]).size;
-const bossUnlocked = () => playDays() >= 3 || store.get('bossDemo', false);
-const bFlagIds = lv => ['bar:lock', 'bar:domain', ...(lv.site && lv.site.footer && lv.site.footer.flag ? ['site:footer'] : []), ...Object.entries(lv.pages).flatMap(([pid, pg]) => pg.blocks.map((b,i) => b.flag ? pid + ':' + i : null).filter(Boolean))];
-const bReason = (lv, id) => { const [pid, i] = id.split(':'); return pid === 'bar' ? lv.bar[i] : pid === 'site' ? lv.site.footer.flag : lv.pages[pid].blocks[+i].flag; };
+const bossById = id => (window.BOSS || []).find(l => l.id === id);
+const bFlagIds = lv => Object.keys(lv.flags || {});
+const bReason = (lv, id) => (lv.flags || {})[id] || '';
 let B = null;
 function bRenderStart(){
-  B = null; const lv = bossOfWeek(), bd = store.get('bdays', {})[weekKey()], open = bossUnlocked();
+  B = null; const lv = bossOfWeek(), bd = store.get('bdays', {})[weekKey()];
   $('#bstart').hidden = false; $('#bplay').hidden = true; $('#bend').hidden = true;
   if (!lv){ $('#bstart').innerHTML = '<p>No boss level this week.</p>'; return; }
-  $('#bstart').innerHTML = `<h1 class="fltitle" style="font-size:clamp(34px,6vw,60px)">Boss level: <span style="background:#e5243b">${esc(lv.name)}</span></h1>
-    <p style="font-size:18px;max-width:56ch">A pretend shopping site, inside Guardline. Click through it like a real shopper and tap every red flag on the way. Three lives. A new boss every week.</p>
-    <ul class="mute" style="padding-left:20px"><li>It's a training simulation. Nothing you type is sent or saved.</li><li>Typing a password, card number or OTP ends the level. That's the lesson.</li>${lv.real ? '<li>Inspired by a real report.</li>' : ''}</ul>
-    ${bd && bd.done ? `<div class="cta"><button class="btn light" id="bgo">See this week's result</button></div>`
-      : open ? `<div class="cta"><button class="btn light" id="bgo">Start the boss level</button></div>`
-      : `<p><b>Unlocks after 3 days of daily games.</b> You've played ${playDays()}.</p>${online() ? '' : '<button class="btn ghost" id="bdemo">Unlock for a demo</button>'}`}`;
-  const g = $('#bgo'); if (g) g.onclick = () => bd && bd.done ? bEnd(bd.res[0], lv, bd.how) : bStart();
-  const dm = $('#bdemo'); if (dm) dm.onclick = () => { store.set('bossDemo', true); bRenderStart(); };
+  const others = (window.BOSS || []).filter(l => l !== lv);
+  $('#bstart').innerHTML = `<p class="small" style="margin:0;opacity:.8">Boss level · this week</p>
+    <h1 class="fltitle" style="font-size:clamp(34px,6vw,60px)">${esc(lv.name)}</h1>
+    <p style="font-size:18px;max-width:62ch">Every boss level is a <b>realistic mock-up of a scam that has been reported in Singapore</b>: a fake shop, a phishing email, a fake bank page, a giveaway post, a cloned news site. We rebuilt each one with made-up brands from the tactics in police advisories, so it looks and feels like the real thing.</p>
+    <p style="max-width:62ch">This week: <b>${esc(lv.surface)}</b>. Use it the way you normally would, and tap everything that gives it away. Three lives. A new boss every Monday.</p>
+    <ul class="mute" style="padding-left:20px"><li>It's a training simulation. Nothing you type is sent or saved.</li><li>Typing a password, PIN, card number or OTP ends the level. That's the lesson.</li>
+      <li>Based on: <a href="${esc(lv.source.url)}" target="_blank" rel="noopener" style="color:inherit">${esc(lv.source.text)}</a></li></ul>
+    <div class="cta"><button class="btn light" id="bgo">${bd && bd.done ? 'See this week\'s result' : 'Start the boss level'}</button></div>
+    ${online() || !others.length ? '' : `<p class="small" style="margin-top:22px;opacity:.85">Other levels <span class="samp">Demo practice, not counted</span></p><div class="cta">${others.map(l => `<button class="btn ghost sm" data-bprac="${esc(l.id)}">${esc(l.name)}</button>`).join('')}</div>`}`;
+  $('#bgo').onclick = () => bd && bd.done ? bEnd(bd.res[0], bossById(bd.res[0].id) || lv, bd.how) : bStart(lv);
+  $$('[data-bprac]').forEach(b => b.onclick = () => bStart(bossById(b.dataset.bprac), true));
 }
-function bStart(){
-  const lv = bossOfWeek();
-  B = {lv, page:lv.start, found:[], wrong:0, lives:3, over:false, n:bFlagIds(lv).length};
+function bStart(lv, practice){
+  B = {lv, practice:!!practice, page:lv.start, found:[], wrong:0, lives:3, over:false, n:bFlagIds(lv).length, visited:new Set()};
+  $('#bstyle').textContent = lv.css || '';  // level styles are our own code (boss.js), never player content
   $('#bstart').hidden = true; $('#bend').hidden = true; $('#bplay').hidden = false;
   $('#breasons').innerHTML = ''; $('#bfb').textContent = ''; bRender(); window.scrollTo(0,0);
 }
 function bRender(){
-  const {lv, page} = B, pg = lv.pages[page], site = lv.site || {};
-  // tap(): flagged parts are red flags; plain parts cost a life. Both look like normal page text.
-  const tap = (id, html, flag, tag = 'span', cls = '') => `<${tag} ${flag ? 'data-bf' : 'data-bp'}="${id}" role="button" tabindex="0" class="${cls}${flag && B.found.includes(id) ? ' bhit' : ''}">${html}</${tag}>`;
-  const e = esc;
-  $('#burl').innerHTML = tap('bar:lock', '<span aria-label="Padlock">🔒</span>', true) + tap('bar:domain', e(lv.domain) + '/' + e(page === lv.start ? '' : page), true);
-  const block = (b, i) => { const id = page + ':' + i, f = !!b.flag;
-    switch (b.t){
-      case 'promo': return `<div class="sn-promo">${tap(id, e(b.text), f)}</div>`;
-      case 'hero': return `<div class="sn-hero"><div><h2>${tap(id + 'h', e(b.title), false)}</h2><p>${tap(id + 'p', e(b.text), false)}</p><button class="sn-btn" type="button" data-go="${e(b.go)}">${e(b.cta)}</button></div><div class="sn-heroimg" aria-hidden="true">🎧 ⌚</div></div>`;
-      case 'badge': return `<div class="sn-badge">${tap(id, e(b.text), f)}</div>`;
-      case 'grid': return `<div class="sn-grid">${b.items.map(it => `<button class="sn-card" type="button" data-go="${e(it.go)}"><span class="sn-img" aria-hidden="true">${e(it.emoji)}</span><span class="sn-name">${e(it.name)}</span><span><s>${e(it.was)}</s> <b>${e(it.now)}</b></span></button>`).join('')}</div>`;
-      case 'crumbs': return `<div class="sn-crumbs">${e(b.text)}</div>`;
-      case 'title': return `<h2 class="sn-title">${tap(id, e(b.text), f)}</h2>`;
-      case 'rating': return `<div class="sn-rating">${tap(id, e(b.text), f)}</div>`;
-      case 'price': return `<div class="sn-price">${tap(id, `<b>${e(b.now)}</b> <s>${e(b.was)}</s> <span class="sn-off">${e(b.text)}</span>`, f)}</div>`;
-      case 'stock': return `<div class="sn-stock">${tap(id, e(b.text), f)}</div>`;
-      case 'gallery': return `<div class="sn-gallery" aria-hidden="true">${e(b.emoji)}</div><div class="sn-thumbs" aria-hidden="true"><i></i><i></i><i></i></div>`;
-      case 'reviews': return `<section class="sn-reviews"><h3>${e(b.title)}</h3>${tap(id, b.items.map(r => `<div class="sn-rev"><b>${e(r.who)}</b> · ${e(r.when)}<span aria-label="5 stars">★★★★★</span><p>${e(r.text)}</p></div>`).join(''), f, 'div')}</section>`;
-      case 'field': return `<label for="bf${i}">${e(b.label)}</label><input id="bf${i}" data-kind="${b.kind}" type="${b.kind === 'password' ? 'password' : 'text'}" autocomplete="off" inputmode="${b.kind === 'card' || b.kind === 'otp' ? 'numeric' : 'text'}">`;
-      case 'pay': return `<fieldset class="sn-pay"><legend>${e(b.title)}</legend>${tap(id, b.options.map(o => `<label class="${o.off ? 'off' : ''}"><input type="radio" name="snpay"${o.on ? ' checked' : ''}${o.off ? ' disabled' : ''}> ${e(o.label)}</label>`).join(''), f, 'div')}</fieldset>`;
-      case 'summary': return `<div class="sn-sum"><h3>Order summary</h3>${b.lines.map((l,k) => `<div class="${k === b.lines.length - 1 ? 'tot' : ''}"><span>${e(l[0])}</span><span>${e(l[1])}</span></div>`).join('')}</div>`;
-      case 'btn': return `<button class="sn-btn${pg.layout !== 'stack' ? ' wide' : ''}" type="button" data-go="${e(b.go)}">${e(b.text)}</button>`;
-      default: return `<p style="margin:10px 0">${tap(id, e(b.text), f)}</p>`;
-    } };
-  const parts = pg.blocks.map((b, i) => ({b, html:block(b, i)}));
-  let body;
-  if (pg.layout === 'split') body = parts.filter(x => x.b.t === 'crumbs').map(x => x.html).join('') +
-    `<div class="sn-split"><div>${parts.filter(x => x.b.t !== 'crumbs' && x.b.col !== 'right').map(x => x.html).join('')}</div><div>${parts.filter(x => x.b.col === 'right').map(x => x.html).join('')}</div></div>`;
-  else if (pg.layout === 'narrow') body = `<div class="sn-narrow">${parts.map(x => x.html).join('')}</div>`;
-  else body = parts.filter(x => x.b.t !== 'promo').map(x => x.html).join('');
-  const promo = parts.filter(x => x.b.t === 'promo').map(x => x.html).join('');
-  $('#bpage').innerHTML = `${promo}<header class="sn-head"><div class="sn-top"><span class="sn-logo">${e(site.logo || lv.name)}<i>.</i></span><div class="sn-search"><input aria-label="Search the shop" placeholder="Search for products, brands…" data-kind="text"></div><span class="sn-cart" aria-label="Cart">🛒 <b>${site.cart || 0}</b></span></div>
-    <nav class="sn-nav" aria-label="Shop sections">${(site.nav || []).map(n => `<span>${e(n)}</span>`).join('')}</nav></header>
-    <div class="sn-body">${body}</div>
-    <footer class="sn-foot"><div class="sn-cols"><div><b>Shop</b><span>Deals</span><span>New in</span></div><div><b>Help</b><span>Delivery</span><span>Returns</span></div><div><b>We accept</b><span>🏦 Bank transfer</span></div></div>${site.footer ? tap('site:footer', e(site.footer.text), !!site.footer.flag, 'span', 'sn-copy') : ''}</footer>`;
-  $('#bstep').textContent = pg.title + ' · ' + B.found.length + ' of ' + B.n + ' red flags';
-  (B.visited = B.visited || new Set()).add(page);
-  const pageIds = bFlagIds(lv).filter(id => id.startsWith(page + ':'));
-  $('#btrack').innerHTML = `<span>Flags found on this page: <b>${pageIds.filter(id => B.found.includes(id)).length}</b></span><span>Pages left: <b>${Object.keys(lv.pages).length - B.visited.size}</b></span>`;
+  const {lv, page} = B, pg = lv.pages[page];
+  $('#bframe').className = 'bframe f-' + lv.frame;
+  $('#bstat').hidden = lv.frame !== 'phone';
+  $('#bbar').hidden = !pg.url; $('#burl').innerHTML = pg.url || '';
+  $('#bpage').className = 'bpage lv-' + lv.id;
+  $('#bpage').innerHTML = pg.html;
+  $$('#bframe [data-f]').forEach(el => { el.tabIndex = 0; el.setAttribute('role', 'button'); });
+  B.visited.add(page);
+  bTrack();
+}
+function bTrack(){
+  const {lv, page} = B, here = [...new Set($$('#bframe [data-f]').map(el => el.dataset.f))];
+  $$('#bframe [data-f]').forEach(el => el.classList.toggle('bhit', B.found.includes(el.dataset.f)));
+  $('#bstep').textContent = lv.pages[page].title + ' · ' + B.found.length + ' of ' + B.n + ' red flags';
+  $('#btrack').innerHTML = `<span>Flags found on this page: <b>${here.filter(k => B.found.includes(k)).length}</b></span><span>Pages left: <b>${Object.keys(lv.pages).length - B.visited.size}</b></span>`;
   $('#blives').innerHTML = '<span>♥</span>'.repeat(B.lives) + '<span class="lost">♡</span>'.repeat(3 - B.lives);
   $('#blives').setAttribute('aria-label', 'Lives: ' + B.lives + ' of 3');
-  $('#bcount').textContent = 'Use the shop like normal: buttons and products take you to the next page. Tap anything suspicious (text, prices, badges, the address bar) to flag it.';
+  $('#bcount').textContent = 'Use it like the real thing: buttons and links move you on. Tap anything suspicious (text, names, numbers, the address bar) to flag it. Tapping something normal costs a life.';
 }
-function bTap(el){
+function bFlag(el){
+  const id = el.dataset.f; if (B.found.includes(id)) return;
+  B.found.push(id); floatUp(el, '+1', '#1f9d55');
+  $('#breasons').insertAdjacentHTML('beforeend', `<li style="--c:var(--t3)"><b>✓ Found</b>${esc(bReason(B.lv, id))}</li>`);
+  $('#bfb').textContent = bReason(B.lv, id); bTrack();
+  if (B.found.length === B.n) bOver('all');
+}
+function bWrong(el){
+  el.classList.add('bbad', 'shake'); B.wrong++; B.lives--;
+  $('#bfb').textContent = B.lives ? 'That part is normal. You lost a life.' : 'Out of lives.';
+  bTrack(); $('#blives .lost') && $('#blives .lost').classList.add('heartpop');
+  if (!B.lives) bOver('lives');
+}
+$('#bplay').addEventListener('click', e => {
   if (!B || B.over) return;
-  if (el.dataset.go){ if (el.dataset.go === 'PAY') return bOver('pay'); B.page = el.dataset.go; return bRender(); }
-  const id = el.dataset.bf || el.dataset.bp;
-  if (el.dataset.bf){ if (B.found.includes(id)) return; B.found.push(id); floatUp(el, '+1', '#1f9d55');
-    $('#breasons').insertAdjacentHTML('beforeend', `<li style="--c:var(--t3)"><b>✓ Found</b>${esc(bReason(B.lv, id))}</li>`);
-    $('#bfb').textContent = bReason(B.lv, id); bRender(); if (B.found.length === B.n) bOver('all'); }
-  else { el.classList.add('bbad', 'shake'); B.wrong++; B.lives--; $('#bfb').textContent = B.lives ? 'Not a red flag. You lost a life.' : 'Out of lives.';
-    $('#blives').innerHTML = '<span>♥</span>'.repeat(B.lives) + '<span class="lost heartpop">♡</span>' + '<span class="lost">♡</span>'.repeat(Math.max(0, 2 - B.lives));
-    $('#blives').setAttribute('aria-label', 'Lives: ' + B.lives + ' of 3');
-    if (!B.lives) bOver('lives'); }
-}
-$('#bplay').addEventListener('click', e => { const el = e.target.closest('[data-go],[data-bf],[data-bp]'); if (el) bTap(el); });
-$('#bplay').addEventListener('keydown', e => { const el = e.target.closest('[data-bf],[data-bp]'); if (el && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); bTap(el); } });
-// Typing into a password, card or OTP field ends the level at once. The value is wiped and never leaves the page.
+  const go = e.target.closest('#bframe [data-go]');
+  if (go){ e.preventDefault(); if (go.dataset.go === 'PAY') return bOver('pay'); B.page = go.dataset.go; bRender(); $('#bframe').scrollIntoView({block:'nearest'}); return; }
+  const f = e.target.closest('#bframe [data-f]'); if (f) return bFlag(f);
+  // Any other text you tap counts as a wrong guess, except form fields and parts marked data-safe (navigation, icons).
+  const el = e.target;
+  if (!el.closest('#bframe') || el.closest('input,select,textarea,label,button,[data-safe]') || el.classList.contains('bbad')) return;
+  if ([...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())) bWrong(el);
+});
+$('#bplay').addEventListener('keydown', e => { const el = e.target.closest('#bframe [data-f]'); if (el && B && !B.over && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); bFlag(el); } });
+// Typing into a password, PIN, card or OTP field ends the level at once. The value is wiped and never leaves the page.
 $('#bpage').addEventListener('input', e => { const k = e.target.dataset.kind; if (!B || B.over || !k || k === 'text') return; e.target.value = ''; bOver('typed:' + k); });
 $('#bdone').onclick = () => { if (B && !B.over) bOver('done'); };
 function bOver(how){
   B.over = true; $$('#bpage input').forEach(i => i.value = '');
   const r = {id:B.lv.id, f:B.found.length, n:B.n, w:B.wrong, found:B.found.slice()};
-  const bd = store.get('bdays', {}); bd[weekKey()] = {n:dayNum(TODAY), day:TODAY, res:[r], done:true, how}; store.set('bdays', bd);
+  if (!B.practice){ const bd = store.get('bdays', {}); bd[weekKey()] = {n:dayNum(TODAY), day:TODAY, res:[r], done:true, how}; store.set('bdays', bd); }
   guideAdd([...B.found.map(id => ({text:bReason(B.lv, id), kind:B.lv.kind, src:'Boss level'})), {text:B.lv.tip, kind:B.lv.kind, src:'Boss level', type:'tip'}]);
-  bEnd(r, B.lv, how);
+  bEnd(r, B.lv, how, B.practice);
 }
-function bEnd(r, lv, how){
+const LOSS = {
+  password:['password', 'With your password they can take over your account, and any other account that uses the same one.'],
+  pin:['banking PIN', 'With your PIN they can log in to your bank as you and move your money.'],
+  card:['card details', 'With your card number, expiry and CVV they can spend your money, often in many small payments.'],
+  otp:['one-time password', 'An OTP approves a payment or a login. Whoever has it can add themselves as a payee and drain your account.']
+};
+function bEnd(r, lv, how, practice){
   $('#bstart').hidden = true; $('#bplay').hidden = true; $('#bend').hidden = false;
-  const kind = (how || '').split(':')[1];
-  const lesson = how && how.startsWith('typed') ? `<div class="card" style="background:#e5243b;color:#fff;border:0"><h2 style="margin:0 0 6px">This is where your ${{password:'password', card:'card number', otp:'one-time password'}[kind] || 'details'} would be stolen.</h2>
-      <p style="margin:0">On a real scam site, whatever you type goes straight to the scammer. ${kind === 'otp' ? 'An OTP lets them approve payments or log in as you.' : kind === 'card' ? 'With a card number they can spend your money.' : 'With your password they can take over your account, and any other account that uses the same one.'} Nothing was sent here: it's a simulation.</p></div>`
-    : how === 'pay' ? `<div class="card" style="background:#e5243b;color:#fff;border:0"><h2 style="margin:0 0 6px">You'd have just paid a scammer.</h2><p style="margin:0">Bank transfers to a personal account are almost impossible to get back. Nothing was paid here: it's a simulation.</p></div>` : '';
+  const kind = (how || '').split(':')[1], loss = LOSS[kind];
+  const lesson = loss ? `<div class="card" style="background:#e5243b;color:#fff;border:0"><h2 style="margin:0 0 6px">This is where your ${loss[0]} would have been stolen.</h2><p style="margin:0">On the real scam, whatever you type goes straight to the scammer. ${loss[1]} Nothing was sent here: it's a simulation.</p></div>`
+    : how === 'pay' ? `<div class="card" style="background:#e5243b;color:#fff;border:0"><h2 style="margin:0 0 6px">You'd have just paid a scammer.</h2><p style="margin:0">Money sent to a scam is very hard to get back, especially by bank transfer. Nothing was paid here: it's a simulation.</p></div>` : '';
   const share = 'Guardline boss: ' + lv.name + ' · ' + r.f + '/' + r.n + '\n' + fRow(r);
-  $('#bend').innerHTML = `<p class="small mute" style="margin:0 0 6px">Boss level · week of ${esc(weekKey())}</p><h1 style="margin-bottom:12px">${r.f} of ${r.n} red flags</h1>${lesson}
-    <div class="share" id="bsharebox" style="margin-top:14px">${esc(share)}</div><div class="cta" style="margin-top:12px"><button class="btn light" id="bcopy">Copy result</button><a class="btn ghost" href="#play">All games</a></div>
+  $('#bend').innerHTML = `<p class="small mute" style="margin:0 0 6px">${practice ? 'Practice · not counted' : 'Boss level · week of ' + esc(weekKey())}</p><h1 style="margin-bottom:12px">${r.f} of ${r.n} red flags</h1>${lesson}
+    <div class="share" id="bsharebox" style="margin-top:14px">${esc(share)}</div><div class="cta" style="margin-top:12px"><button class="btn light" id="bcopy">Copy result</button><button class="btn ghost" id="bback">Boss levels</button><a class="btn ghost" href="#play">All games</a></div>
     <ul class="reasons" style="margin-top:16px">${bFlagIds(lv).map(id => `<li style="--c:${r.found.includes(id) ? 'var(--t3)' : 'var(--t1)'}"><b>${r.found.includes(id) ? '✓ Found' : 'Missed'}</b>${esc(bReason(lv, id))}</li>`).join('')}</ul>
-    <div class="fltip"><b>Takeaway.</b> ${esc(lv.tip)}</div>`;
-  copyBtn($('#bcopy'), share, $('#bsharebox')); window.scrollTo(0,0);
+    <div class="fltip"><b>Takeaway.</b> ${esc(lv.tip)}</div>
+    <p class="small" style="opacity:.8">Based on: <a href="${esc(lv.source.url)}" target="_blank" rel="noopener" style="color:inherit">${esc(lv.source.text)}</a></p>`;
+  copyBtn($('#bcopy'), share, $('#bsharebox')); $('#bback').onclick = bRenderStart; window.scrollTo(0,0);
 }
 
 /* ============ make tomorrow's ============ */

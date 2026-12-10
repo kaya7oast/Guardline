@@ -4,117 +4,95 @@
 window.PAIRS = [
  {
   "id": "sms-parcel",
-  "app": "SMS",
+  "app": "Messages",
   "act": 1,
   "kind": "phishing",
   "alt": "A text message about a parcel delivery",
   "width": 360,
-  "height": 372,
-  "realHeight": 372,
+  "height": 358,
+  "realHeight": 358,
   "real": "img/pairs/sms-parcel-real.svg",
   "fake": "img/pairs/sms-parcel-fake.svg",
   "flags": [
    {
     "shape": "rect",
     "points": [
-     74,
-     35,
-     133,
-     26
+     100,
+     72,
+     212,
+     22
     ],
-    "reason": "A random number pretending to be a company. Real firms send from a registered sender name",
+    "reason": "An iMessage from an email address. Couriers text from their registered sender name, which can't be faked this way",
     "act": 1
    },
    {
     "shape": "rect",
     "points": [
-     26,
-     188,
-     201,
-     24
+     24,
+     193,
+     242,
+     23
     ],
-    "reason": "A tiny fee is bait to get your card details",
+    "reason": "A deadline to update your details pushes you to tap before you check",
     "act": 1
    },
    {
     "shape": "rect",
     "points": [
-     26,
-     216,
-     260,
-     24
+     24,
+     215,
+     235,
+     23
     ],
-    "reason": "A countdown is there to stop you checking",
+    "reason": "Read the end of the address: it's sg-redelivery.com, not parcelgo.sg",
     "act": 1
    },
    {
     "shape": "rect",
     "points": [
-     26,
+     24,
      246,
-     156,
-     24
+     243,
+     22
     ],
-    "reason": "A look-alike link. Never pay through a link in a text",
+    "reason": "Replying \"Y\" turns links back on for unknown senders. That's why the scam asks for it",
     "act": 1
    }
   ],
-  "tip": "Real couriers use a registered sender name and never ask you to pay through a text link. Check deliveries in the app you ordered from."
+  "tip": "Courier texts come from their registered sender name and don't ask you to tap links. Even if you're expecting a parcel, check it in the app you ordered from."
  },
  {
   "id": "email-bank",
   "app": "Email",
   "act": 1,
   "kind": "phishing",
-  "alt": "An email from a bank",
+  "alt": "A transaction alert email from a bank",
   "width": 360,
-  "height": 434,
-  "realHeight": 434,
+  "height": 456,
+  "realHeight": 456,
   "real": "img/pairs/email-bank-real.svg",
   "fake": "img/pairs/email-bank-fake.svg",
   "flags": [
    {
     "shape": "rect",
     "points": [
-     12,
-     84,
-     278,
-     28
-    ],
-    "reason": "Panic in the subject line pushes you to act before thinking",
-    "act": 1
-   },
-   {
-    "shape": "rect",
-    "points": [
      58,
-     138,
-     154,
+     136,
+     173,
      22
     ],
-    "reason": "The sender's address isn't the bank's own domain",
+    "reason": "The sender's domain is sgbank-security.com, not the bank's own sgbank.com.sg",
     "act": 1
    },
    {
     "shape": "rect",
     "points": [
      12,
-     191,
-     175,
-     25
+     274,
+     327,
+     24
     ],
-    "reason": "Your real bank knows your name",
-    "act": 1
-   },
-   {
-    "shape": "rect",
-    "points": [
-     12,
-     269,
-     254,
-     25
-    ],
-    "reason": "A 24-hour deadline is pressure, not information",
+    "reason": "A 12-hour window is pressure. Real alerts tell you to use the app, with no deadline",
     "act": 1
    },
    {
@@ -122,83 +100,83 @@ window.PAIRS = [
     "points": [
      12,
      322,
-     208,
-     52
+     198,
+     48
     ],
-    "reason": "A login button in an email leads to a fake site",
+    "reason": "Banks don't put buttons or links in alerts. This one leads to a fake login page",
+    "act": 1
+   },
+   {
+    "shape": "rect",
+    "points": [
+     12,
+     381,
+     284,
+     23
+    ],
+    "reason": "Never call a number from the message. It goes to the scammer, who then \"transfers you to the police\"",
     "act": 1
    }
   ],
-  "tip": "Your bank uses your name, sends from its own domain, and never puts a login button in an email. Open the bank's app yourself."
+  "tip": "Banks don't put links or buttons in alerts. Check a transaction in the bank's own app, and only call the number on the back of your card."
  },
  {
   "id": "login-page",
   "app": "Web page",
   "act": 1,
   "kind": "phishing",
-  "alt": "A sign-in page for a streaming service",
+  "alt": "A bank's online banking login page",
   "width": 360,
-  "height": 524,
-  "realHeight": 524,
+  "height": 522,
+  "realHeight": 522,
   "real": "img/pairs/login-page-real.svg",
   "fake": "img/pairs/login-page-fake.svg",
   "flags": [
    {
     "shape": "rect",
     "points": [
-     24,
-     38,
-     201,
+     18,
+     39,
+     262,
+     22
+    ],
+    "reason": "The bank's name is at the start, but the real address ends in secure-login.co. Read addresses from the right",
+    "act": 1
+   },
+   {
+    "shape": "rect",
+    "points": [
+     12,
+     171,
+     242,
      23
     ],
-    "reason": "A look-alike address. The real service wouldn't use \"account-help.net\"",
+    "reason": "A countdown on a login page is there to rush you",
     "act": 1
    },
    {
     "shape": "rect",
     "points": [
      12,
-     81,
-     252,
-     24
-    ],
-    "reason": "A countdown rushes you past checking",
-    "act": 1
-   },
-   {
-    "shape": "rect",
-    "points": [
-     12,
-     163,
-     286,
-     25
-    ],
-    "reason": "A threat to make you panic",
-    "act": 1
-   },
-   {
-    "shape": "rect",
-    "points": [
-     12,
-     346,
+     350,
      336,
      66
     ],
-    "reason": "A sign-in page never needs your card number",
+    "reason": "A bank login never asks for your card number as well",
     "act": 1
    }
   ],
-  "tip": "Type the address yourself or use the app. A padlock only means the connection is encrypted, not that the site is real."
+  "tip": "Read the address from the right: the real site is what comes just before the first \"/\". A bank login never asks for your card number."
  },
  {
   "id": "dm-giveaway",
-  "app": "Social DM",
+  "app": "Instagram-style DM",
   "act": 1,
   "kind": "impersonation",
-  "alt": "A direct message about a giveaway",
+  "alt": "A direct message from a food creator about a giveaway",
   "width": 360,
-  "height": 380,
-  "realHeight": 380,
+  "height": 378,
+  "realHeight": 378,
   "real": "img/pairs/dm-giveaway-real.svg",
   "fake": "img/pairs/dm-giveaway-fake.svg",
   "flags": [
@@ -207,10 +185,10 @@ window.PAIRS = [
     "points": [
      76,
      37,
-     197,
+     152,
      25
     ],
-    "reason": "A look-alike name, not the brand's verified account",
+    "reason": "An extra underscore and no verified badge: a copycat of the real handle",
     "act": 1
    },
    {
@@ -218,47 +196,36 @@ window.PAIRS = [
     "points": [
      76,
      60,
-     148,
+     173,
      22
     ],
-    "reason": "A brand-new account with no posts is not an official page",
+    "reason": "The real creator has 52k followers. A copycat has a fraction of that",
     "act": 1
    },
    {
     "shape": "rect",
     "points": [
      24,
-     144,
-     253,
-     24
+     195,
+     256,
+     23
     ],
-    "reason": "You never entered, so you can't have won",
+    "reason": "A prize never costs money to claim. The small fee is the scam",
     "act": 1
    },
    {
     "shape": "rect",
     "points": [
      24,
-     198,
-     238,
-     24
+     272,
+     228,
+     23
     ],
-    "reason": "That code is your login code. Sharing it hands over your account",
-    "act": 1
-   },
-   {
-    "shape": "rect",
-    "points": [
-     24,
-     276,
-     142,
-     24
-    ],
-    "reason": "A deadline to rush you",
+    "reason": "Paying a personal number by a deadline sends money straight to a stranger",
     "act": 1
    }
   ],
-  "tip": "Check the account: real brand pages have history and followers. A prize never needs your login code."
+  "tip": "Check the handle letter by letter and the follower count, and look for the winners on the creator's own page. Real prizes never cost money."
  },
  {
   "id": "market-listing",
@@ -267,67 +234,56 @@ window.PAIRS = [
   "kind": "marketplace",
   "alt": "A marketplace listing for concert tickets",
   "width": 360,
-  "height": 474,
-  "realHeight": 474,
+  "height": 480,
+  "realHeight": 480,
   "real": "img/pairs/market-listing-real.svg",
   "fake": "img/pairs/market-listing-fake.svg",
   "flags": [
    {
     "shape": "rect",
     "points": [
-     12,
-     264,
-     267,
-     26
-    ],
-    "reason": "Far below the usual price for a sold-out show",
-    "act": 1
-   },
-   {
-    "shape": "rect",
-    "points": [
      48,
-     318,
-     161,
+     304,
+     199,
      22
     ],
-    "reason": "A new account with no reviews has nothing to lose",
+    "reason": "A new account with almost no reviews selling in-demand tickets",
     "act": 1
    },
    {
     "shape": "rect",
     "points": [
      12,
-     356,
-     297,
+     338,
+     283,
      24
     ],
-    "reason": "Skipping the app's checkout removes your buyer protection",
+    "reason": "Paying first by PayNow for a PDF means no protection, and e-tickets can be copied",
     "act": 1
    },
    {
     "shape": "rect",
     "points": [
      12,
-     378,
-     290,
+     386,
+     260,
      24
     ],
-    "reason": "Fake competition rushes you into paying",
+    "reason": "Moving you to Telegram takes you away from the app's protection and scam warnings",
     "act": 1
    }
   ],
-  "tip": "Use the app's protected checkout or meet in person. Check the seller's history, and never send a deposit by bank transfer."
+  "tip": "The price can look perfectly fair. Check the seller's history, keep the chat and payment on the app, and buy tickets only from the official seller."
  },
  {
   "id": "job-post",
   "app": "Social feed",
   "act": 1,
   "kind": "job",
-  "alt": "A social media post about a job",
+  "alt": "A sponsored social media post about a part-time job",
   "width": 360,
-  "height": 442,
-  "realHeight": 442,
+  "height": 436,
+  "realHeight": 436,
   "real": "img/pairs/job-post-real.svg",
   "fake": "img/pairs/job-post-fake.svg",
   "flags": [
@@ -335,47 +291,36 @@ window.PAIRS = [
     "shape": "rect",
     "points": [
      22,
-     150,
-     267,
-     28
+     178,
+     290,
+     24
     ],
-    "reason": "Pay that high for no skills is the classic lure",
+    "reason": "Up to S$250 for 30 minutes a day, paid daily, is the lure of a task scam",
     "act": 1
    },
    {
     "shape": "rect",
     "points": [
      22,
-     212,
-     253,
+     230,
+     305,
      24
     ],
-    "reason": "Real employers never charge you to start",
+    "reason": "A Telegram handle instead of a company careers page. Task scams move you into Telegram groups",
     "act": 1
    },
    {
     "shape": "rect",
     "points": [
      22,
-     240,
-     253,
+     256,
+     223,
      24
     ],
-    "reason": "Moving you to a private chat removes the platform's protection",
-    "act": 1
-   },
-   {
-    "shape": "rect",
-    "points": [
-     22,
-     268,
-     194,
-     24
-    ],
-    "reason": "Fake scarcity to stop you thinking",
+    "reason": "\"Slots left\" is fake scarcity to stop you checking",
     "act": 1
    }
   ],
-  "tip": "Real jobs pay you, name a real company, and let you apply through their own site. Fees, private chats and \"slots left\" are scam signs."
+  "tip": "Real jobs name a real employer, pay normal rates and let you apply on their own site. Big daily pay for little work, Telegram contacts and \"slots left\" are task-scam signs, even when they say \"no fees\"."
  }
 ];
