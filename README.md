@@ -122,7 +122,7 @@ Games are the hook and the "booster". Reporting and help are the safety net. Con
 - **How it plays:** 5 real Singapore numbers a day on scams and online harm. Slide to guess each one, then see the real figure, a one-line comment and the source. Within 3% of the scale is a Bullseye (100 points), within 10% Close (60), within 25% Warm (30). The share card is a row of 🎯🟩🟨⬜.
 - **Why:** some of the numbers are hard to believe (S$913.1 million lost to scams in 2025; the median victim was 43, not a grandparent; most platforms took 5 days or more to act on reports). A guess that's way off sticks better than a number you were simply told.
 - **No player-made content:** every figure comes from SPF, MDDI, MHA or news reports on their data, so Stat guess isn't in Make tomorrow's.
-- **The figures** (15 so far) are in `stats.js`, each with its source link. We only use numbers a source states outright.
+- **The figures** (20 so far) are in `stats.js`, each with its source link. We only use numbers a source states outright. On some, the slider's top or bottom sits close to the real answer, so a "safe" middle guess lands far from it (S$1.1 billion lost in 2024 on a scale that stops at S$1.2 billion; Instagram acting on 2% of reports).
 
 ### 3.2 Make tomorrow's: players write the puzzles
 
