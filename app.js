@@ -72,11 +72,11 @@ function typeIn(el, text){
 
 /* ============ tiers ============ */
 const TIERS = [
-  {n:'Weak', p:10, d:'25% or more gave it'},
-  {n:'Okay', p:25, d:'15–25% of players'},
-  {n:'Strong', p:45, d:'8–15% of players'},
-  {n:'Very strong', p:65, d:'4–8% of players'},
-  {n:'Uncrackable', p:85, d:'1–4% of players'},
+  {n:'password123', p:10, d:'25% or more gave it'},
+  {n:'Fluffy2009', p:25, d:'15–25% of players'},
+  {n:'Tr0ub4dor!', p:45, d:'8–15% of players'},
+  {n:'Passphrase pro', p:65, d:'4–8% of players'},
+  {n:'Hacker’s nightmare', p:85, d:'1–4% of players'},
   {n:'2FA Legend', p:100, d:'Under 1%: almost nobody'}
 ].map((t,i) => ({...t, c:'var(--t'+i+')', e:['🟥','🟧','🟨','🟩','🟦','🟪'][i]}));
 const tierOf = GLM.tierOf;
@@ -134,6 +134,7 @@ Reply with JSON only.`;
 function renderHub(){
   const days = store.get('days', {}), r = days[TODAY], rs = streak(days);
   const fd = store.get('fdays', {}), f = fd[TODAY], fs = streak(fdDone(fd)), xs = store.get('xdays', {})[TODAY];
+  const sgd = store.get('sdays', {})[TODAY];
   const fsum = f && f.res.reduce((a,x) => ({f:a.f+x.f, n:a.n+x.n, s:a.s+(x.f === x.n && !x.w ? 1 : 0)}), {f:0, n:0, s:0});
   $('#hubmeta').textContent = new Date().toLocaleDateString('en-SG', {weekday:'long', day:'numeric', month:'long'}) + ' · new puzzles in ' + untilMidnight();
   const card = (href, art, name, pitch, status, streakN) => `<a class="gcard" href="${href}"><div class="art${art[0]}">${art[1]}</div><div class="body"><h2>${name}</h2><p class="mute" style="margin:0">${pitch}</p>
@@ -150,11 +151,12 @@ function renderHub(){
     card('#play/realfake', [' rf-art', '<div class="mini-rf"><span>A</span><span class="f">B · FAKE</span></div>'], 'Real or fake?',
       'Two versions of the same screen. Spot the fake, then circle what gives it away.',
       xs && xs.done ? 'Done · ' + xs.res.filter(r => r.pick).length + '/' + xs.res.length + ' fakes spotted' : xs ? 'In progress' : 'Not played yet', streak(fdDone(store.get('xdays', {}))).cur) +
-    card('#play/boss', [' boss-art', '<div class="mini-pw" style="font-family:var(--body);font-size:14px;box-shadow:none">🔒 sgbank.payouts-secure.com</div>'], 'Boss level',
-      'Realistic mock-ups of real reported scams: fake shops, bank pages, giveaways, cloned news. New every Monday.',
-      (store.get('bdays', {})[weekKey()] || {}).done ? 'Done this week' : 'This week: ' + (bossOfWeek() || {}).name, 0) +
-    soon('<div class="soonart"><i></i><i></i><i></i><i></i><i></i><i></i></div>', 'Scamdle', 'Name the scam type in six guesses. Each clue makes it easier.') +
-    soon('<div class="slide" aria-hidden="true"></div>', 'Stat guess', 'Slide to guess a real Singapore online-safety statistic.');
+    card('#play/stats', [' sg-art', '<div class="mini-sg"><span>S$913.1m</span><i></i></div>'], 'Stat guess',
+      'Slide to guess real Singapore numbers on scams and online harm. Some of them are hard to believe.',
+      sgd ? 'Done · ' + sgd.res.reduce((a,x) => a + x.pts, 0) + '/' + SG_N * 100 : 'Not played yet', streak(fdDone(store.get('sdays', {}))).cur) +
+    card('#play/boss', [' boss-art', '<div class="mini-site"><div class="u">🔒 shopnova-sg.shop/sale/12-12</div><div class="h"><b>ShopNova</b><i></i></div><div class="g"><i></i><i></i><i></i><i></i></div></div>'], 'Boss level',
+      'Realistic mock-ups of scams reported in Singapore: copycat shops, fake buyers, fake officers, giveaways and cloned news. Click through like the real thing and catch every red flag. New every Monday.',
+      (store.get('bdays', {})[weekKey()] || {}).done ? 'Done this week' : 'This week: ' + (bossOfWeek() || {}).name, 0).replace('class="gcard"', 'class="gcard wide"');
 }
 
 /* ============ Reportle ============ */
@@ -276,9 +278,9 @@ function reveal(t, pick){
     return `<div class="arow${String(i) === pick.key ? ' me' : ''}" style="--c:${TIERS[tr].c};--w:${Math.min(100, pc*2.5)}%;--d:${150 + k*70}ms"><span class="sq"></span><span>${esc(a[0])}</span><span class="pc">${pc < 1 ? '<1' : Math.round(pc)}% <span class="tn">· ${TIERS[tr].n}</span></span></div>`; }).join('');
   const sug = G.lastMiss && !G.preview ? `<button class="btn ghost sm" id="sugg">Suggest "${esc(G.lastMiss.slice(0,40))}" for the list</button>` : '';
   const last = G.i >= G.traps.length - 1;
-  r.innerHTML = `${v}${pick.tester ? '<p class="small" style="margin:10px 0 0">You tested this trap before it went live, so your answer doesn\'t change other players\' % and it scores a flat Strong.</p>' : ''}<div class="tip"><b>Takeaway.</b> ${esc(t.tip)}</div>
+  r.innerHTML = `${v}${pick.tester ? '<p class="small" style="margin:10px 0 0">You tested this trap before it went live, so your answer doesn\'t change other players\' % and it scores a flat Tr0ub4dor!.</p>' : ''}<div class="tip"><b>Takeaway.</b> ${esc(t.tip)}</div>
     <h3 style="margin-top:18px">Possible answers</h3>
-    <p class="small mute" style="margin-top:-4px">Not a complete list. Any correct answer counts; it scores by how rare it is: 25%+ Weak, 15–25% Okay, 8–15% Strong, 4–8% Very strong, 1–4% Uncrackable, under 1% 2FA Legend.${t.srv ? ' Today\'s players, blended with starting estimates until enough people play.' : DB && LIVE[t.id] ? '' : ' Sample percentages.'}</p>
+    <p class="small mute" style="margin-top:-4px">Not a complete list. Any correct answer counts; it scores by how rare it is: 25%+ password123, 15–25% Fluffy2009, 8–15% Tr0ub4dor!, 4–8% Passphrase pro, 1–4% Hacker’s nightmare, under 1% 2FA Legend.${t.srv ? ' Today\'s players, blended with starting estimates until enough people play.' : DB && LIVE[t.id] ? '' : ' Sample percentages.'}</p>
     <div class="alist">${rows}</div>
     <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;justify-content:flex-end">${sug}<button class="btn light" id="next">${last ? 'See my password →' : 'Next trap →'}</button></div>`;
   $('#next').onclick = next; $('#next').focus({preventScroll:true});
@@ -661,6 +663,62 @@ function xEnd(res, list, mode){
 $('#xgo').onclick = () => xStart();
 function playtestFlaw(p){ location.hash = '#play/realfake'; xStart(p); }
 
+
+/* ============ Stat guess ============ */
+// Five real figures a day. Slide to guess, then see the real number and where it comes from. Nothing player-made here.
+let SG = null;
+const SG_N = 5;
+const sgToday = () => shuffle((window.STATS || []).map((_,i) => i), rng(hash('stats' + TODAY))).slice(0, SG_N).map(i => STATS[i]);
+const sgFmt = (st, v) => (st.pre || '') + Number(v).toLocaleString('en-SG', {maximumFractionDigits:1}) + (st.suf || '');
+const sgGrade = (st, g) => { const e = Math.abs(g - st.a) / (st.max - st.min);
+  return e <= .03 ? ['Bullseye', 100, 'var(--t3)'] : e <= .1 ? ['Close', 60, 'var(--t4)'] : e <= .25 ? ['Warm', 30, 'var(--t1)'] : ['Way off', 0, 'var(--t0)']; };
+function sgRenderStart(){
+  const d = store.get('sdays', {})[TODAY];
+  $('#sgplay').hidden = true; $('#sgstart').hidden = false;
+  $('#sgstart-btn').textContent = d && d.done ? 'See today\'s result' : 'Start';
+}
+function sgStart(){
+  const d = store.get('sdays', {})[TODAY]; if (d && d.done) return sgEnd(d);
+  SG = {list:sgToday(), i:0, res:[]}; $('#sgstart').hidden = true; $('#sgplay').hidden = false; sgShow();
+}
+function sgShow(){
+  const st = SG.list[SG.i], mid = Math.round((st.min + st.max) / 2 / st.step) * st.step;
+  $('#sgbar').innerHTML = SG.list.map((_,k) => `<i class="${k < SG.i ? 'done' : k === SG.i ? 'on' : ''}"></i>`).join('');
+  $('#sgcard').innerHTML = `<p class="sgn">Stat ${SG.i + 1} of ${SG.list.length}</p><h2 class="sgq">${esc(st.q)}</h2>
+    <output class="sgval" id="sgval" for="sgr">${esc(sgFmt(st, mid))}</output>
+    <input type="range" id="sgr" min="${st.min}" max="${st.max}" step="${st.step}" value="${mid}" aria-label="Your guess">
+    <div class="sgends"><span>${esc(sgFmt(st, st.min))}</span><span>${esc(sgFmt(st, st.max))}${st.more ? '+' : ''}</span></div>
+    <div class="cta"><button class="btn" id="sglock">Lock in my guess</button></div>`;
+  $('#sgr').oninput = e => $('#sgval').textContent = sgFmt(st, e.target.value);
+  $('#sglock').onclick = () => sgReveal(+$('#sgr').value);
+}
+function sgReveal(g){
+  const st = SG.list[SG.i], [label, pts, col] = sgGrade(st, g), pos = v => ((v - st.min) / (st.max - st.min) * 100).toFixed(1) + '%';
+  SG.res.push({id:st.id, g, pts});
+  $('#sgcard').innerHTML = `<p class="sgn">Stat ${SG.i + 1} of ${SG.list.length}</p><h2 class="sgq">${esc(st.q)}</h2>
+    <div class="sgline" aria-hidden="true"><i class="you" style="left:${pos(g)}"><b>You</b></i><i class="real" style="left:${pos(st.a)}"><b>Real</b></i></div>
+    <p class="sgreal"><span style="color:${col}">${label}${pts ? ' · +' + pts : ''}</span>The real number: <b>${esc(sgFmt(st, st.a))}</b>${st.more ? ' or more' : ''}. You guessed ${esc(sgFmt(st, g))}.</p>
+    <p class="sgwow">${esc(st.wow)}</p>
+    <p class="small mute">Source: <a href="${esc(st.src.url)}" target="_blank" rel="noopener">${esc(st.src.text)}</a></p>
+    <div class="cta"><button class="btn" id="sgnext">${SG.i + 1 < SG.list.length ? 'Next stat →' : 'See my result'}</button></div>`;
+  if (label === 'Bullseye') burst($('#sgcard'), '🎯', 10);
+  $('#sgnext').onclick = () => { if (++SG.i < SG.list.length) sgShow(); else sgFinish(); };
+  $('#sgnext').focus();
+}
+function sgFinish(){
+  const d = {n:dayNum(TODAY), res:SG.res, done:true}, sd = store.get('sdays', {}); sd[TODAY] = d; store.set('sdays', sd); SG = null; sgEnd(d);
+}
+function sgEnd(d){
+  const tot = d.res.reduce((a,r) => a + r.pts, 0), em = d.res.map(r => r.pts >= 100 ? '🎯' : r.pts >= 60 ? '🟩' : r.pts >= 30 ? '🟨' : '⬜').join('');
+  const share = `Guardline Stat guess #${d.n}\n${em} ${tot}/${SG_N * 100}\nHow well do you know Singapore's scam numbers?`;
+  $('#sgstart').hidden = true; $('#sgplay').hidden = false; $('#sgbar').innerHTML = '';
+  $('#sgcard').innerHTML = `<p class="sgn">Today's result</p><h2 class="sgq">${tot} / ${SG_N * 100}</h2><p style="font-size:30px;letter-spacing:4px;margin:0 0 10px">${em}</p>
+    <p class="mute">🎯 Bullseye (within 3%) · 🟩 Close · 🟨 Warm · ⬜ Way off. New stats tomorrow.</p>
+    <div class="cta"><button class="btn" id="sgcopy">Copy result</button><a class="btn ghost" href="#play">All games</a></div>`;
+  copyBtn($('#sgcopy'), share, $('#sgcard'));
+}
+$('#sgstart-btn').onclick = sgStart;
+
 /* ============ today's set ============ */
 // Reportle, then Flagle, then Real or fake?, back to back, skipping any you've done today. Then one combined share card.
 const SET_ORDER = ['reportle', 'flagle', 'realfake'];
@@ -763,7 +821,7 @@ function renderProgress(){
   const B = {
     Play:[['First dive', 'Play a daily Reportle', rk.length, 1], ['Flag spotter', 'Finish a daily Flagle', Object.keys(fdDone(fd)).length, 1], ['Sharp eye', 'Finish a daily Real or fake?', Object.keys(fdDone(xd)).length, 1],
       ['Full set', 'Play all three daily games in one day', sets, 1], ['On a roll', 'A 3-day streak', all.best, 3], ['Habit formed', 'A 7-day streak', all.best, 7], ['Boss beaten', 'Find every red flag in a boss level', cleared, 1]],
-    Skill:[['Uncrackable', 'Give an Uncrackable answer in Reportle', tc[4] + tc[5], 1], ['2FA Legend', 'An answer under 1% of players found', tc[5], 1], ['Eagle eye', 'A perfect Flagle message', perfect, 1],
+    Skill:[['Hacker’s nightmare', 'Give a Hacker’s nightmare answer in Reportle', tc[4] + tc[5], 1], ['2FA Legend', 'An answer under 1% of players found', tc[5], 1], ['Eagle eye', 'A perfect Flagle message', perfect, 1],
       ['Fake finder', 'Spot 5 fakes in Real or fake?', picks, 5], ['All-rounder', '70%+ accuracy in all four actions (5+ items each)', acc.length === 4 && acc.every(a => a >= .7) ? 1 : 0, 1],
       ['Field guide', 'Collect 25 field guide entries', g.length, 25]],
     Create:[['First trap written', 'Submit an item for review', made.length, 1], ['Item went live', 'Something you wrote is scheduled into a daily game', made.filter(m => m.live).length, 1],
@@ -811,7 +869,6 @@ function bStart(lv, practice){
 function bRender(){
   const {lv, page} = B, pg = lv.pages[page];
   $('#bframe').className = 'bframe f-' + lv.frame; $('#bplay').dataset.frame = lv.frame;
-  $('#bstat').hidden = lv.frame !== 'phone';
   $('#bbar').hidden = !pg.url; $('#burl').innerHTML = pg.url || '';
   $('#bpage').className = 'bpage lv-' + lv.id;
   $('#bpage').innerHTML = pg.html;
@@ -974,7 +1031,7 @@ const SAMPLEQ = [
 // - You must test (play) an item before you can rate it. Counts stay hidden until you've rated.
 // - Ratings are a gate, not a rank: an item needs GATE_MIN ratings with under GATE_WORK "Needs work".
 //   Then editors fact-check, and the scheduler picks for variety, oldest approved first.
-// - If an item you tested goes live, your play of it doesn't count toward rarity and scores a flat Strong in events.
+// - If an item you tested goes live, your play of it doesn't count toward rarity and scores a flat Tr0ub4dor! in events.
 const BATCH = 3, TESTERS = 20, GATE_MIN = 10, GATE_WORK = .25;
 const PID = online() ? BE.uid : (store.get('pid', null) || (() => { const v = crypto.randomUUID ? crypto.randomUUID() : String(Math.random()); store.set('pid', v); return v; })());
 const gateOf = c => { const n = c[0] + c[1] + c[2]; return {n, work: n ? c[2] / n : 0, pass: n >= GATE_MIN && c[2] / n < GATE_WORK}; };
@@ -1716,10 +1773,11 @@ function route(){
   if (!VIEWS.includes(v)) v = 'play';
   VIEWS.forEach(x => $('#v-'+x).hidden = x !== v);
   $$('.tab').forEach(a => a.getAttribute('href') === '#'+v ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current'));
-  const g = v === 'play' && ['reportle','flagle','realfake','boss','set'].includes(sub) ? sub : '';
-  $('#hub').hidden = v !== 'play' || !!g; ['reportle','flagle','realfake','boss','set'].forEach(x => $('#g-' + x).hidden = g !== x);
+  const g = v === 'play' && ['reportle','flagle','realfake','stats','boss','set'].includes(sub) ? sub : '';
+  $('#hub').hidden = v !== 'play' || !!g; ['reportle','flagle','realfake','stats','boss','set'].forEach(x => $('#g-' + x).hidden = g !== x);
   if (g === 'realfake' && !X && $('#xend').hidden) xRenderStart();
   if (g === 'set') renderSet();
+  if (g === 'stats' && !SG) sgRenderStart();
   if (v === 'play' && !g) SET = false;
   if (g === 'boss' && !(B && !B.over)) bRenderStart();
   if (v === 'play' && !g) renderHub();

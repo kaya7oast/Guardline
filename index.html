@@ -60,7 +60,34 @@
 <!-- ---------- hub ---------- -->
 <style>
 .hubhead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
-.hub{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.hub{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media(max-width:1000px){.hub{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.hub{grid-template-columns:minmax(0,1fr)}}
+.gcard.wide{grid-column:1/-1;flex-direction:row}
+.gcard.wide .art{height:auto;min-height:200px;flex:0 0 46%}
+.gcard.wide .body{padding:24px 28px;justify-content:center}.gcard.wide h2{font-size:34px}.gcard.wide p{font-size:17px;max-width:52ch}
+@media(max-width:760px){.gcard.wide{flex-direction:column}.gcard.wide .art{flex:none;min-height:150px}}
+.mini-site{width:min(420px,100%);background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.4);font:12px system-ui,sans-serif;color:#222}
+.mini-site .u{background:#eef0f3;padding:6px 10px}.mini-site .h{display:flex;gap:10px;align-items:center;background:#0f4c5c;color:#fff;padding:8px 10px}.mini-site .h b{font-size:15px}.mini-site .h i{flex:1;height:18px;background:#fff;border-radius:4px}
+.mini-site .g{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:10px}.mini-site .g i{aspect-ratio:1;background:#f0f1f3;border-radius:6px}
+.sg-art{background:#10233a}
+.mini-sg{width:180px;text-align:center;color:#fff;font:800 26px var(--display)}.mini-sg i{display:block;height:6px;border-radius:3px;margin-top:12px;background:linear-gradient(90deg,var(--t5) 64%,rgba(255,255,255,.2) 64%);position:relative}
+.sg{background:#10233a;color:#fff;min-height:70vh}
+.sgwrap{max-width:760px;margin:0 auto}
+.sgtitle{font:850 clamp(40px,7vw,72px)/1 var(--display);font-stretch:118%;margin:6px 0 8px}.sgtitle span{color:var(--t5)}
+.sgbar{display:flex;gap:6px;margin:6px 0 16px}.sgbar i{flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,.18)}.sgbar i.done{background:var(--t3)}.sgbar i.on{background:#fff}
+.sgcard{background:#fff;color:#10233a;border-radius:22px;padding:clamp(20px,4vw,36px);box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.sgn{margin:0 0 6px;font-weight:700;color:#5b6b80;font-size:14px}
+.sgq{font:800 clamp(22px,3.2vw,30px)/1.2 var(--display);margin:0 0 18px}
+.sgval{display:block;font:850 clamp(34px,6vw,54px)/1 var(--display);color:#1f3fd1;margin-bottom:14px;font-variant-numeric:tabular-nums}
+#sgr{width:100%;accent-color:#1f3fd1;height:28px}
+.sgends{display:flex;justify-content:space-between;color:#5b6b80;font-size:13px;margin-bottom:8px}
+.sgline{position:relative;height:56px;margin:26px 6px 8px;border-bottom:4px solid #d7dde6}
+.sgline i{position:absolute;bottom:-10px;width:16px;height:16px;border-radius:50%;transform:translateX(-50%);border:3px solid #fff}
+.sgline i b{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);font:800 12px var(--body);white-space:nowrap;padding:2px 7px;border-radius:6px;color:#fff}
+.sgline .you{background:#5b6b80}.sgline .you b{background:#5b6b80}.sgline .real{background:var(--t0);z-index:1}.sgline .real b{background:var(--t0);bottom:34px}
+.sgreal{font-size:19px;margin:16px 0 8px}.sgreal span{display:block;font:850 26px var(--display);margin-bottom:4px}
+.sgwow{font-size:17px;background:#eef3ff;border-radius:12px;padding:12px 14px;margin:0 0 10px}
 .gcard{display:flex;flex-direction:column;border-radius:18px;overflow:hidden;background:var(--card);border:1px solid var(--line);text-decoration:none;color:inherit;transition:transform .15s}
 a.gcard:hover{transform:translateY(-3px)}
 a.gcard:focus-visible{outline:3px solid var(--t4);outline-offset:3px}
@@ -400,7 +427,7 @@ a.gcard:focus-visible{outline:3px solid var(--t4);outline-offset:3px}
 .boss .flgrid{grid-template-columns:minmax(0,1.75fr) minmax(0,1fr)}
 @media(max-width:860px){.boss .flgrid{grid-template-columns:minmax(0,1fr)}}
 .bframe{max-width:none}
-.bframe.f-phone{max-width:400px;margin:0 auto;border-radius:38px;border:10px solid #0d0d10;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.bframe.f-phone{max-width:400px;margin:0 auto;border-radius:38px;border:10px solid #0d0d10;border-top-width:24px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
 .bframe.f-phone .bsim{font-size:11px}
 .ph-stat{display:flex;justify-content:space-between;padding:6px 18px;font:600 12px system-ui,sans-serif;color:#1c1f24;background:#fff}
 .bframe.f-phone .bbar{padding:6px 8px}.bframe.f-phone .bbar .dotz{display:none}
@@ -420,6 +447,17 @@ a.gcard:focus-visible{outline:3px solid var(--t4);outline-offset:3px}
 @media(min-width:900px){#g-boss .flwrap{max-width:1320px}#bplay[data-frame=browser] .flgrid{grid-template-columns:minmax(0,1fr) 300px;gap:28px}}
 </style>
 <style id="bstyle"></style>
+<div class="band sg" id="g-stats" hidden>
+  <div class="sgwrap">
+    <a class="back" href="#play">← All games</a>
+    <div id="sgstart">
+      <h1 class="sgtitle">Stat <span>guess</span></h1>
+      <p style="font-size:18px;max-width:52ch">Five real numbers about scams and online harm in Singapore, from the police, ministries and news reports. Slide to guess each one, then see the real figure and where it comes from. Some of them are hard to believe.</p>
+      <div class="cta"><button class="btn" id="sgstart-btn">Start</button></div>
+    </div>
+    <div id="sgplay" hidden><div class="sgbar" id="sgbar" aria-hidden="true"></div><div class="sgcard" id="sgcard" aria-live="polite"></div></div>
+  </div>
+</div>
 <div class="band boss" id="g-boss" hidden>
   <div class="flwrap">
     <a class="back" href="#play">← All games</a>
@@ -427,8 +465,6 @@ a.gcard:focus-visible{outline:3px solid var(--t4);outline-offset:3px}
     <div id="bplay" hidden>
       <div class="flgrid">
         <div class="bframe" id="bframe">
-          <div class="bsim" role="note">TRAINING SIMULATION · Nothing you type here is sent or saved</div>
-          <div class="ph-stat" id="bstat" aria-hidden="true" hidden><b>9:41</b><span>▂▄▆ 5G 82%</span></div>
           <div class="bbar" id="bbar"><span class="dotz" aria-hidden="true"><i></i><i></i><i></i></span><div class="burl" id="burl"></div></div>
           <div class="bpage" id="bpage"></div>
         </div>
@@ -437,6 +473,7 @@ a.gcard:focus-visible{outline:3px solid var(--t4);outline-offset:3px}
           <p class="flfb" id="bfb" aria-live="polite"></p>
           <p class="small mute" id="bcount"></p>
           <div class="btrack" id="btrack"></div>
+          <p class="small mute" style="margin:8px 0 0">Training simulation: nothing you type is sent or saved.</p>
           <ul class="reasons" id="breasons"></ul>
           <div class="cta" style="margin-top:14px"><button class="btn" id="bdone">Next →</button></div>
         </div>
@@ -990,6 +1027,7 @@ details ol{margin:0;padding-left:20px}details li{margin-bottom:6px}
 <script src="flags.js"></script>
 <script src="pairs.js"></script>
 <script src="boss.js"></script>
+<script src="stats.js"></script>
 <!-- backend.js loads traps.js (demo mode only) and then app.js -->
 <script src="backend.js"></script>
 </body>

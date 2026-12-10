@@ -57,7 +57,7 @@ So the gaps are: people **don't know where to go**, **don't believe reporting wo
  (with permission)         it, escalate it)         counsellor if needed)
 ```
 
-Games are the hook and the "booster". Reporting and help are the safety net. Confirmed scams, with permission, become new game content, which closes the loop.
+Games are the hook and the "booster". Reporting and help are the safety net. Confirmed scams, with permission, become new game content for other players.
 
 ---
 
@@ -72,19 +72,19 @@ Games are the hook and the "booster". Reporting and help are the safety net. Con
 
 ### 3.1 Play: a hub of daily "-le" games
 
-"-le" has become a general label for a daily web game (like Wordle, Costcodle). Guardline is a **family of them**: one new puzzle for everyone at midnight, the same for every player, one go each.
+"-le" has become a general label for a daily web game (like Wordle, Costcodle). Guardline is a **family of them**: one new puzzle for everyone at midnight, the same for every player, one go each. The four daily games sit in a row on the Play page, with the weekly boss level as a wide card underneath.
 
 **Why daily games at all?**
 - One-off safety games fade fast. In a 2025 study of 11,759 people, a game's effect was gone after about **9 days**, but short repeated "boosters" kept it alive.
-- A daily game *is* a booster. We pitch it as the hook and the habit, not as a cure, and we plan to measure actions (help requests, reports, ScamShield clicks), not just scores.
+- A daily game *is* a booster. We present it as a habit, and we plan to measure actions (help requests, reports, ScamShield clicks) as well as scores.
 
 **Today's set:** after each game, a button takes you on to the next one, so you can play Reportle → Flagle → Real or fake? back to back. At the end you get **one share card** with a row per game. It's built for sharing in class group chats, the way Wordle spread.
 
 #### Reportle (the original idea)
 - **How it plays:** 7 online "traps" a day, 25 seconds each. You type one answer: a red flag, a safe move or a kind reply.
-- **Scoring:** any correct answer counts, but **rarer correct answers score more** (Krillion-style), from Weak through to 2FA Legend.
+- **Scoring:** any correct answer counts, but **rarer correct answers score more** (Krillion-style), from **password123** (25%+ of players gave it) through Fluffy2009, Tr0ub4dor!, Passphrase pro and Hacker’s nightmare to **2FA Legend** (under 1%). The tier names follow the password theme: the rarer your answer, the stronger the password it sounds like.
 - **The password:** each answer adds a chunk to a password that gets stronger as you go, ending with a just-for-fun "time to crack".
-- **Why rarity:** it rewards thinking past the obvious answer ("block them") to the less obvious ones ("check the account's age", "warn your younger cousin"). That's where the learning is.
+- **Why rarity:** it rewards thinking past the obvious answer ("block them") to the less obvious ones ("check the account's age", "warn your younger cousin").
 - **Why a password:** it's a metaphor everyone already understands. Stronger means harder to break.
 - **Answers:** these are matched with spelling slips allowed. With the backend, the **answer lists stay on the server** so they can't be read from the page, and an optional AI check accepts sensible answers that aren't on the list yet.
 
@@ -94,7 +94,7 @@ Games are the hook and the "booster". Reporting and help are the safety net. Con
 - **Decoys:** each message has harmless bits that *look* alarming ("Reply STOP to opt out"). Tapping one costs a life and tells you why it's fine.
 - **Why no timer:** it sits next to Reportle's fast game as the careful-reading one.
 - **Why decoys:** without them, the best strategy is to tap everything. With them, you have to actually judge.
-- **The side panel:** it builds up the reasons as you find them, so the lesson forms during play, not after.
+- **The side panel:** it builds up the reasons as you find them, so the lesson forms during play.
 
 #### Real or fake? (a different skill)
 - **How it plays:** two versions of the same screen sit side by side: a text from a courier, a bank email, a login page, a listing, a DM, a job post. Step 1 is picking the fake. Step 2 is circling the differences that give it away.
@@ -114,12 +114,15 @@ Games are the hook and the "booster". Reporting and help are the safety net. Con
   | The "leaked" interview | A cloned news site with a deepfake minister video pushing an "AI trading platform", then a sign-up and deposit page with an "account manager" | SPF advisory on investment scams using fake ads with office holders (Apr 2025) |
 
 - **How it plays:** use it like the real thing. Buttons and links move you on; tap anything that gives it away (the address, a name, a number, a sentence). Tapping something normal costs a life. When you've checked a page, the **Next** button beside it takes you to the next step of the scam; on the last page it becomes **Finish and see my results**.
-- **Safety rules:** a permanent "Training simulation" banner, and nothing typed is ever sent or saved. Typing a password, PIN, card number or OTP **ends the level immediately** with "This is where your … would have been stolen."
+- **Safety rules:** a note beside the frame says it's a training simulation, and nothing typed is ever sent or saved. (We took the banner out of the frame itself so the mock-up looks like the real screen.) Typing a password, PIN, card number or OTP **ends the level immediately** with "This is where your … would have been stolen."
 - **Hosting:** the mock-ups are never hosted as their own pages, use fictional brands and people only, and each level links to the advisory it's based on.
 - **Demo mode:** the other levels can be played as practice (not counted), handy for presentations.
 
-#### Coming soon
-Scamdle (name the scam type in 6 guesses) and Stat guess (slide to guess a real Singapore statistic). These are cards only for now.
+#### Stat guess
+- **How it plays:** 5 real Singapore numbers a day on scams and online harm. Slide to guess each one, then see the real figure, a one-line comment and the source. Within 3% of the scale is a Bullseye (100 points), within 10% Close (60), within 25% Warm (30). The share card is a row of 🎯🟩🟨⬜.
+- **Why:** some of the numbers are hard to believe (S$913.1 million lost to scams in 2025; the median victim was 43, not a grandparent; most platforms took 5 days or more to act on reports). A guess that's way off sticks better than a number you were simply told.
+- **No player-made content:** every figure comes from SPF, MDDI, MHA or news reports on their data, so Stat guess isn't in Make tomorrow's.
+- **The figures** (15 so far) are in `stats.js`, each with its source link. We only use numbers a source states outright.
 
 ### 3.2 Make tomorrow's: players write the puzzles
 
@@ -135,7 +138,7 @@ Players write Reportle traps, Flagle messages and Real or fake? pairs, and can *
 
 **Why ratings are a gate, not a rank:** an item needs 10+ ratings with under 25% "Needs work", and that's all. The top-rated item isn't automatically picked, because popularity can be farmed and would reward clickbait over accuracy.
 
-**"If I tested it, why play it again tomorrow?"** Only about 20 testers see each item. If an item you tested goes live, your answer doesn't change other players' rarity %, and it scores a flat "Strong", so testers neither spoil nor game it.
+**"If I tested it, why play it again tomorrow?"** Only about 20 testers see each item. If an item you tested goes live, your answer doesn't change other players' rarity %, and it scores a flat "Tr0ub4dor!", so testers neither spoil nor game it.
 
 **Guardian Awards** (on this page): **recognition only** (a certificate or a CCA record), for items that went live and for helping run events. No prizes, and game scores and reports never count. No helpline we found rewards reporting, and rewards for reports invite fake or mass reports.
 
@@ -243,6 +246,7 @@ Players write Reportle traps, Flagle messages and Real or fake? pairs, and can *
 | `flags.js` | Flagle messages |
 | `pairs.js`, `img/pairs/` | Real or fake? pairs. Generated by `scripts/make_pairs.py` |
 | `boss.js` | Boss levels: realistic HTML mock-ups, one per week |
+| `stats.js` | Stat guess figures, each with its source |
 | `supabase/functions/_shared/match.js` | Answer matching, daily pick and tiers, shared by the page and the server |
 | `supabase/migrations/` | Database tables, access rules, storage, staff and event functions |
 | `supabase/functions/check-answer/` | Server-side Reportle checking and the optional AI check |
@@ -266,7 +270,7 @@ Everything in section 3 works in demo mode. The backend is written (database, ac
 | 1 | **Fill in the gaps on the page:** teammate credit, confirm the SHECARES name and link, turn on GitHub Pages | Team, 1 hour |
 | 2 | **Playtest with classmates** (10–20 people) and note what confuses them | Team |
 | 3 | **Stand up the backend:** create the Supabase project, run the migrations and seed, deploy the two functions, add one test helper account | One developer, a few hours. Steps in section 8 |
-| 4 | **Write more content:** aim for 30+ Reportle traps, 30+ Flagle messages, 12+ Real or fake? pairs and 4 boss levels, so the daily rotation doesn't repeat for a month | Whole team, using the builder |
+| 4 | **Write more content:** aim for 30+ Reportle traps, 30+ Flagle messages, 12+ Real or fake? pairs and more boss levels, so the daily rotation doesn't repeat for a month | Whole team, using the builder |
 | 5 | **Move the remaining checks to the server** (Flagle, Real or fake?, boss), so event scores can't be faked | Developer |
 | 6 | **Measure learning, not just play:** a short before-and-after quiz with a small control group, plus counts of help requests, reports completed and ScamShield clicks | Team + teacher |
 | 7 | **Approach a partner NGO** from the Commission's community partners (SOS, SHE, TOUCH, Fei Yue, Singapore Children's Society) to staff and supervise the helper chat | Team + teacher. Pitch: we bring the youth front door and the evidence packs; they bring trained staff and platform channels |
@@ -275,7 +279,7 @@ Everything in section 3 works in demo mode. The backend is written (database, ac
 | 10 | **Longer term:** priority-reporting channels with platforms, only through the partner NGO, after building a track record of accurate reports | Partner NGO |
 
 ### Ideas parked for later
-- Scamdle, Stat guess, a branching "chat with a scammer" sim, and a 60-second "real or fake link?" round.
+- A branching "chat with a scammer" sim and a 60-second "real or fake link?" round.
 - More boss levels built from consented real reports (tactics only, never branding).
 - More game animation and polish: see [`research/game-feel.md`](research/game-feel.md).
 
@@ -336,7 +340,7 @@ Then open `http://localhost:8765`. No install needed.
 - **Known limit:** Flagle, Real or fake? and boss flags are still sent to the page (next-steps item 5).
 
 ### How the review queue works (technical)
-`review_batch()` hands each player 3 unrated items in an order unique to them (`md5(user id + item id)`), and stops handing out an item at 20 testers. The rating gate is 10+ ratings with under 25% "Needs work". `picks.tester` marks testers, so their plays don't count toward rarity and score a flat Strong.
+`review_batch()` hands each player 3 unrated items in an order unique to them (`md5(user id + item id)`), and stops handing out an item at 20 testers. The rating gate is 10+ ratings with under 25% "Needs work". `picks.tester` marks testers, so their plays don't count toward rarity and score a flat Tr0ub4dor!.
 
 ### Adding content
 **Reportle trap** (`traps.js`, then re-run the seed):
@@ -361,7 +365,9 @@ Then open `http://localhost:8765`. No install needed.
 - Each element can have a `real` and a `fake` version, and flagged fake elements become the differences.
 - It writes both pictures and `pairs.js` together, cropped, so the hotspots always match.
 
-**Boss level** (`boss.js`): each level has a frame (`browser` or `phone`), pages of HTML, and a `flags` map. Mark a red flag in the HTML with `data-f="key"`, move between pages with `data-go="page"` (`PAY` ends the level), and mark sensitive inputs with `data-kind="password|pin|card|otp"`. Give each level a `source` (the advisory it's based on). Fictional brands and people only, every field fake.
+**Boss level** (`boss.js`): each level has a frame (`browser` or `phone`), pages of HTML, and a `flags` map. Mark a red flag in the HTML with `data-f="key"`, move between pages with `data-go="page"` (`PAY` ends the level), and mark sensitive inputs with `data-kind="password|pin|card|otp"`. Give each level a `source` (the advisory it's based on). Fictional brands and people only, every field fake. Pages are listed in the order the scam unfolds; the Next button follows that order.
+
+**Stat guess figure** (`stats.js`): `{ id, q, a, min, max, step, pre, suf, wow, src:{text, url} }`. `a` is the real number; `min`/`max` set the slider. Only add figures the source states outright.
 
 ---
 
@@ -384,6 +390,7 @@ Then open `http://localhost:8765`. No install needed.
 - IMDA Digital for Life, the four actions: https://www.digitalforlife.gov.sg/online-safety
 - SPF Annual Scam and Cybercrime Brief 2025: https://www.police.gov.sg/-/media/SPF/Advisories/Scams/Annual-Scam-and-Cybercrime-Brief-2025.pdf
 - SPF advisories behind the game content: fake buyers on marketplaces https://www.police.gov.sg/media-hub/news/2025/02/20250212_police_advisory_on-phishing_scams_involving_fake_buyers_on_online_marketplaces · job scams https://www.police.gov.sg/media-hub/news/2025/11/20251124_police_advisory_on_job_scams_involving_performing_tasks_on_online_platforms · government official impersonation https://www.police.gov.sg/media-hub/news/2025/08/20250822_police_advisory_on_government_official_impersonation_scams_involving_whatsapp_calls · investment scams https://www.police.gov.sg/media-hub/news/2025/04/20250420_police_advisory_on_investment_scams · parcel phishing https://www.police.gov.sg/media-hub/news/2024/20241122_police_advisory_on_increase_of_parcel_delivery_phishing_scams · WhatsApp takeover https://www.police.gov.sg/media-hub/news/2025/11/20251112_police_advisory_on_new_variant_of_whatsapp_account_takeover_scam · malware from ads https://www.police.gov.sg/media-hub/news/2024/09/20240917_police_advisory_on_malware_spread_through_fraudulent_facebook_posting · lucky draws https://www.police.gov.sg/media-hub/news/2026/07/20260731_police_advisory_on_lucky_draw_scam · concert tickets https://www.police.gov.sg/media-hub/news/2025/12/20251215_police_advisory_on_scams_involving_the_sale_of_concert_tickets
+- Stat guess sources: SPF on 2025 figures https://www.police.gov.sg/media-hub/police-life/2026/02/scams-and-cybercrime-fell-by-almost-a-quarter-in-2025 · Mothership on SPF's first-half 2025 figures https://mothership.sg/2025/08/youths-adults-scam-victims-spf/ · MHA parliamentary reply (Sep 2025) https://www.mha.gov.sg/media-room/newsroom/quarterly-scam-losses-by-typology-from-2023-to-2025-victims-age-loss-recovery-rate-and-time-taken-to-freeze-funds/ · MDDI Perceptions of Digitalisation Survey (Oct 2025) https://www.mddi.gov.sg/newsroom/mddi-surveys-show-more-than-4-in-5-respondents-encounter-harmful-online-content--two-thirds-call-for-stronger-regulation/
 - SCWO, online harms and SHECARES contacts: https://www.scwo.org.sg/advocacy-research/act-against-violence/online-harms
 
 Full research write-up: "Guardline research: helpers, safeguarding, reporting and games" (Dec 2026).
