@@ -80,8 +80,8 @@ a.gcard:focus-visible{outline:3px solid var(--t4);outline-offset:3px}
 .evstrip>span:nth-child(2){flex:1;min-width:200px}.evicon{font-size:26px}
 .evstrip:focus-visible{outline:3px solid var(--t4);outline-offset:3px}
 .fl-art{background:#0f1a17;background-image:radial-gradient(rgba(255,255,255,.09) 1px,transparent 1px);background-size:16px 16px}
-.mini-bub{background:#fff;color:#101217;border-radius:16px 16px 16px 4px;padding:10px 14px;font-size:15px;line-height:1.9;max-width:220px}
-.mini-bub b{background:var(--t3);color:#fff;border-radius:5px;padding:2px 4px;font-weight:600}
+.mini-bub{background:#fff;color:#101217;border-radius:16px 16px 16px 4px;padding:8px 12px;font-size:13px;line-height:1.8;max-width:240px}
+.mini-bub b,.mini-bub s{white-space:nowrap}.mini-bub b{background:var(--t3);color:#fff;border-radius:5px;padding:2px 4px;font-weight:600}
 .mini-bub s{background:#ffd6db;border-radius:5px;padding:2px 4px}
 .soonart{display:flex;gap:5px}.soonart i{width:26px;height:26px;border-radius:6px;background:var(--card);border:2px solid var(--mute);opacity:.6}
 .slide{width:180px;height:8px;border-radius:4px;background:var(--card);position:relative}.slide::after{content:"";position:absolute;left:62%;top:-8px;width:24px;height:24px;border-radius:50%;background:var(--mute)}
@@ -90,7 +90,7 @@ a.gcard:focus-visible{outline:3px solid var(--t4);outline-offset:3px}
   <div class="wrap">
     <div class="hubhead">
       <div><h1 style="margin:0">Today's games</h1><p class="mute" style="margin:6px 0 0" id="hubmeta"></p></div>
-      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px"><button class="btn" id="setgo" data-setnext>Play today's set</button><p class="small mute" style="margin:0;max-width:40ch;text-align:right">Reportle, Flagle and Real or fake? back to back, with one share card at the end.</p></div>
+      
     </div>
     <div id="hubev"></div>
     <div class="hub" id="hubgrid"></div>
@@ -235,10 +235,10 @@ a.gcard:focus-visible{outline:3px solid var(--t4);outline-offset:3px}
 .ph-av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font:800 16px var(--display);flex:none}
 .ph-top b{display:block;font-size:15px;line-height:1.2}.ph-top small{font-size:12px;color:#5b6070}
 .ph-body{padding:18px 12px 14px;min-height:240px}
-.bub{background:#fff;border-radius:20px 20px 20px 6px;padding:10px 12px;font-size:18px;line-height:2.25;box-shadow:0 1px 2px rgba(0,0,0,.08);max-width:96%}
-.bub button{font:inherit;line-height:1.45;color:inherit;background:transparent;border:0;padding:5px 2px;margin:0;border-radius:7px;cursor:pointer;text-align:left;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.bub button:hover{background:#e8ecff}
-.bub button:focus-visible{outline:3px solid var(--t4);outline-offset:1px}
+.bub{background:#fff;border-radius:20px 20px 20px 6px;padding:10px 12px;font-size:18px;line-height:1.95;box-shadow:0 1px 2px rgba(0,0,0,.08);max-width:96%}
+.bub [data-k]{font:inherit;line-height:1.45;color:inherit;background:transparent;border:0;padding:4px 0;margin:0;border-radius:7px;cursor:pointer;text-align:left;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.bub [data-k]:hover{background:#e8ecff}
+.bub [data-k]:focus-visible{outline:3px solid var(--t4);outline-offset:1px}
 .bub .hit,.bub .hit:hover{background:linear-gradient(var(--t3),var(--t3)) no-repeat 0 0/100% 100%;color:#fff;animation:sweep .35s ease-out}
 @keyframes sweep{from{background-size:0 100%;color:inherit}}
 .bub .bad{background:#ffd6db;text-decoration:line-through;text-decoration-color:var(--t0)}
@@ -416,56 +416,8 @@ a.gcard:focus-visible{outline:3px solid var(--t4);outline-offset:3px}
 .bpage [data-bf]:hover,.bpage [data-bp]:hover,.burl [data-bf]:hover{background:rgba(31,63,209,.08)}
 .bpage .bhit,.burl .bhit{background:rgba(31,157,85,.18)!important;outline:2px solid var(--t3);outline-offset:2px}
 .bpage .bbad{background:#ffd6db!important}
-.sn-head{background:#0e6f78;color:#fff}
-.sn-top{display:flex;align-items:center;gap:12px;padding:12px 16px}
-.sn-logo{font:900 22px system-ui,sans-serif;letter-spacing:-.02em}
-.sn-logo i{font-style:normal;color:#ffb25b}
-.sn-search{flex:1;min-width:0}.sn-search input{border:0;border-radius:999px;padding:8px 14px}
-.sn-cart{font-weight:700;white-space:nowrap}.sn-cart b{background:#ff7a1a;border-radius:999px;padding:0 7px;font-size:12px}
-.sn-nav{display:flex;gap:18px;padding:8px 16px;background:#0b5b63;font-size:14px;overflow-x:auto;white-space:nowrap}
-.sn-body{padding:16px}
-.sn-promo{background:#ff7a1a;color:#fff;text-align:center;font-weight:800;padding:8px;letter-spacing:.02em}
-.sn-promo span{display:inline-block;padding:2px 8px}
-.sn-hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px;align-items:center;background:linear-gradient(120deg,#0e6f78,#14a3a8);color:#fff;border-radius:14px;padding:20px;margin-bottom:14px}
-.sn-hero h2{font:900 clamp(22px,3.2vw,30px)/1.1 system-ui,sans-serif;margin:0 0 6px}
-.sn-hero p{margin:0 0 6px;opacity:.95}
-.sn-heroimg{font-size:clamp(40px,7vw,64px);text-align:center}
-.sn-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border-radius:8px;border:0;background:#ff7a1a;color:#fff;font:800 15px system-ui,sans-serif;cursor:pointer;margin-top:10px}
-.sn-btn.wide{width:100%}
-.sn-badge{display:inline-block;margin:0 0 14px;color:#0e6f78;font-weight:700;font-size:14px}
-.sn-badge span{display:inline-block;border:2px solid #0e6f78;padding:4px 10px}
-.sn-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-@media(max-width:620px){.sn-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sn-hero{grid-template-columns:minmax(0,1fr)}}
-.sn-card{display:flex;flex-direction:column;gap:4px;text-align:left;background:#fff;border:1px solid #e2e6ec;border-radius:12px;padding:10px;cursor:pointer;font:14px system-ui,sans-serif;color:#1d2433}
-.sn-card:hover{box-shadow:0 4px 14px rgba(0,0,0,.08)}
-.sn-img{display:grid;place-items:center;height:80px;background:#eef1f5;border-radius:8px;font-size:38px}
-.sn-name{font-weight:600}
-.sn-card s,.sn-price s{color:#8a93a3}.sn-card b{color:#e0401a}
-.sn-crumbs{font-size:13px;color:#6b7383;margin-bottom:10px}
-.sn-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
-@media(max-width:620px){.sn-split{grid-template-columns:minmax(0,1fr)}}
-.sn-narrow{max-width:380px;margin:10px auto;background:#fff;border:1px solid #e2e6ec;border-radius:14px;padding:18px}
-.sn-gallery{display:grid;place-items:center;height:200px;background:#fff;border:1px solid #e2e6ec;border-radius:12px;font-size:84px}
-.sn-thumbs{display:flex;gap:6px;margin-top:6px}.sn-thumbs i{flex:1;height:44px;background:#fff;border:1px solid #e2e6ec;border-radius:8px}
-.sn-title{font:800 20px/1.2 system-ui,sans-serif;margin:0 0 6px}
-.sn-rating{color:#e8a200;font-weight:700;font-size:14px}
-.sn-price{margin:10px 0 4px;font-size:15px}.sn-price b{font:900 28px system-ui,sans-serif;color:#e0401a}
-.sn-off{background:#e0401a;color:#fff;border-radius:6px;padding:1px 6px;font-weight:800;font-size:13px}
-.sn-stock{color:#c2185b;font-weight:700;font-size:14px}
-.sn-reviews{margin-top:16px}.sn-reviews h3{font:800 16px system-ui,sans-serif;margin:0 0 6px}
-.sn-rev{background:#fff;border:1px solid #e2e6ec;border-radius:10px;padding:8px 10px;margin-bottom:6px;font-size:14px}
-.sn-rev span{color:#e8a200;margin-left:6px}.sn-rev p{margin:4px 0 0}
-.sn-pay{border:1px solid #e2e6ec;border-radius:12px;background:#fff;padding:10px 12px;margin:14px 0 0}
-.sn-pay legend{font:800 15px system-ui,sans-serif;padding:0 4px}
-.sn-pay label{display:flex;gap:8px;align-items:center;font:500 14px system-ui,sans-serif;color:#1d2433;margin:6px 0}
-.sn-pay label.off{color:#9aa1ad}.sn-pay input{width:auto}
-.sn-sum{background:#fff;border:1px solid #e2e6ec;border-radius:12px;padding:12px 14px}
-.sn-sum h3{font:800 16px system-ui,sans-serif;margin:0 0 8px}
-.sn-sum div{display:flex;justify-content:space-between;padding:4px 0;font-size:14px}.sn-sum .tot{border-top:1px solid #e2e6ec;margin-top:6px;padding-top:8px;font-weight:800}
-.sn-foot{background:#1d2433;color:#c9ced8;padding:16px;font-size:13px;margin-top:18px}
-.sn-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
-.sn-cols b{display:block;color:#fff;margin-bottom:4px}.sn-cols span{display:block}
-.sn-copy{display:inline-block;color:#8d95a5}
+/* desktop sites get most of the width, like a real browser window */
+@media(min-width:900px){#g-boss .flwrap{max-width:1320px}#bplay[data-frame=browser] .flgrid{grid-template-columns:minmax(0,1fr) 300px;gap:28px}}
 </style>
 <style id="bstyle"></style>
 <div class="band boss" id="g-boss" hidden>
@@ -486,7 +438,7 @@ a.gcard:focus-visible{outline:3px solid var(--t4);outline-offset:3px}
           <p class="small mute" id="bcount"></p>
           <div class="btrack" id="btrack"></div>
           <ul class="reasons" id="breasons"></ul>
-          <div class="cta" style="margin-top:14px"><button class="btn ghost" id="bdone">I'm done</button></div>
+          <div class="cta" style="margin-top:14px"><button class="btn" id="bdone">Next →</button></div>
         </div>
       </div>
     </div>
@@ -927,7 +879,6 @@ details ol{margin:0;padding-left:20px}details li{margin-bottom:6px}
       <button role="tab" data-ap="review">Review queue</button>
       <button role="tab" data-ap="cases">Cases</button>
       <button role="tab" data-ap="events">Events</button>
-      <button role="tab" data-ap="stats">Usage</button>
     </div>
     <div data-apane="review" id="a-review"></div>
     <div data-apane="cases" id="a-cases" hidden></div>
@@ -948,7 +899,6 @@ details ol{margin:0;padding-left:20px}details li{margin-bottom:6px}
         <div id="a-events"></div>
       </div>
     </div>
-    <div data-apane="stats" id="a-stats" hidden></div>
   </div>
 </div></section>
 

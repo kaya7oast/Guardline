@@ -139,13 +139,12 @@ function renderHub(){
   const card = (href, art, name, pitch, status, streakN) => `<a class="gcard" href="${href}"><div class="art${art[0]}">${art[1]}</div><div class="body"><h2>${name}</h2><p class="mute" style="margin:0">${pitch}</p>
     <div class="st"><span>${/^Done/.test(status) ? '<span class="tick pop" aria-hidden="true">✓</span> ' : ''}${esc(status)}</span><span class="mute">${streakN ? streakN + '-day streak · ' : ''}next in ${untilMidnight()}</span></div></div></a>`;
   const soon = (art, name, pitch) => `<div class="gcard soon"><div class="art">${art}</div><div class="body"><h2>${name}</h2><p class="mute" style="margin:0">${pitch}</p><div class="st"><span class="chip">Coming soon</span></div></div></div>`;
-  $('#setgo').textContent = SET_ORDER.every(doneToday) ? 'See today\'s set card' : SET_ORDER.some(doneToday) ? 'Continue today\'s set' : 'Play today\'s set';
   $('#hubev').innerHTML = `<a class="evstrip" href="#events"><span class="evicon" aria-hidden="true">🏫</span><span><b>School events</b><span class="mute"> · Join with your school's code. Scores count as school and class averages, never names.</span></span><span class="btn sm">${EVS.length ? EVS.length + ' joined · View' : 'Join with a code'}</span></a>`;
   $('#hubgrid').innerHTML =
     card('#play/reportle', [' env', '<div class="mini-pw"><i style="color:var(--t0)">Pay</i><i style="color:var(--t3)">Bl0ck</i><i style="color:var(--t5)">R3p!</i></div>'], 'Reportle',
       'Seven traps, 25 seconds each. Rare correct answers build a stronger password.',
       r ? 'Done · ' + r.score + '/700' : 'Not played yet', rs.cur) +
-    card('#play/flagle', [' fl-art', '<div class="mini-bub">Update your address: <b>parcelgo.sg-redelivery.com</b> <s>Reply STOP to opt out</s></div>'], 'Flagle',
+    card('#play/flagle', [' fl-art', '<div class="mini-bub">Update your address: <b>parcelgo-sg.com/u/8821</b> <s>Reply STOP to opt out</s></div>'], 'Flagle',
       'Real scam messages, written the way scammers actually write them. Tap the red flags. Three lives each.',
       f && f.done ? 'Done · ' + fsum.f + '/' + fsum.n + ' flags' + (fsum.s ? ' · ★' + fsum.s : '') : f ? 'In progress · ' + f.res.length + '/3' : 'Not played yet', fs.cur) +
     card('#play/realfake', [' rf-art', '<div class="mini-rf"><span>A</span><span class="f">B · FAKE</span></div>'], 'Real or fake?',
@@ -395,7 +394,9 @@ function parseMsg(text, profile){
 }
 const tappable = s => s.flag != null || s.decoy || /[\p{L}\p{N}]/u.test(s.t);
 const segBtn = (s, k, cls) => { if (!tappable(s)) return esc(s.t); const t = s.t.trimEnd();
-  return `<button type="button" data-k="${k}" class="${cls || ''}">${esc(t)}</button>${esc(s.t.slice(t.length))}`; };
+  return `<span role="button" tabindex="0" data-k="${k}" class="${cls || ''}">${esc(t)}</span>${esc(s.t.slice(t.length))}`; };
+// phrases are inline spans so they wrap with the text around them; Enter/Space act like a click
+document.addEventListener('keydown', e => { const b = e.target.closest && e.target.closest('span[role=button][data-k]'); if (b && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); b.click(); } });
 const segHtml = (segs, cls) => segs.map((s,k) => segBtn(s, k, cls ? cls(s,k) : '')).join('');
 const plainOf = text => String(text).replace(/\{\{([^|}]+)\|[^}]+\}\}/g, '$1').replace(/\[\[([^|\]]+)\|[^\]]+\]\]/g, '$1').replace(/\n/g, ' ').replace(/ {2,}/g, ' ');
 const LEVEL = ['', 'Easy', 'Medium', 'Hard'];
@@ -454,7 +455,7 @@ function fReason(s, missed){
   $('#freasons').insertAdjacentHTML('beforeend', `<li style="--c:${missed ? 'var(--t1)' : 'var(--t3)'}"><b>${missed ? 'Missed: ' : '✓ '}"${esc(s.t)}"</b>${esc(s.why)}</li>`);
 }
 $('#fscreen').addEventListener('click', e => {
-  const b = e.target.closest('button[data-k]'); if (!b || !F || F.cur.over || b.classList.length) return;
+  const b = e.target.closest('[data-k]'); if (!b || !F || F.cur.over || b.classList.length) return;
   const m = F.msgs[F.i], s = m.segs[+b.dataset.k], c = F.cur;
   if (s.flag != null){
     b.classList.add('hit'); c.found.push(s.flag); fReason(s); floatUp(b, '+1', '#7be3a6');
@@ -724,8 +725,7 @@ function renderProgress(){
   // Today
   const bossDone = !!(bd[weekKey()] || {}).done;
   $('#pg-today').innerHTML = [['reportle', 'Reportle', doneToday('reportle')], ['flagle', 'Flagle', doneToday('flagle')], ['realfake', 'Real or fake?', doneToday('realfake')], ['boss', 'This week\'s boss level', bossDone]]
-    .map(([k,l,ok]) => `<li class="${ok ? 'ok' : ''}"><span class="tick" aria-hidden="true">${ok ? '✓' : ''}</span>${ok ? `<span>${l}</span><span class="mute small">done</span>` : `<a href="#play/${k}">${l}</a><span class="mute small">not played</span>`}</li>`).join('') +
-    (SET_ORDER.some(g => !doneToday(g)) ? '<li><button class="btn sm" data-setnext>Play today\'s set</button></li>' : '<li><a class="btn sm ghost" href="#play/set">Your set card</a></li>');
+    .map(([k,l,ok]) => `<li class="${ok ? 'ok' : ''}"><span class="tick" aria-hidden="true">${ok ? '✓' : ''}</span>${ok ? `<span>${l}</span><span class="mute small">done</span>` : `<a href="#play/${k}">${l}</a><span class="mute small">not played</span>`}</li>`).join('');
   // Skills: accuracy per action across all games
   const sk = skillStats();
   $('#acts').innerHTML = sk.map((x,i) => { const pc = x.n ? Math.round(x.ok / x.n * 100) : 0;
@@ -810,7 +810,7 @@ function bStart(lv, practice){
 }
 function bRender(){
   const {lv, page} = B, pg = lv.pages[page];
-  $('#bframe').className = 'bframe f-' + lv.frame;
+  $('#bframe').className = 'bframe f-' + lv.frame; $('#bplay').dataset.frame = lv.frame;
   $('#bstat').hidden = lv.frame !== 'phone';
   $('#bbar').hidden = !pg.url; $('#burl').innerHTML = pg.url || '';
   $('#bpage').className = 'bpage lv-' + lv.id;
@@ -823,10 +823,12 @@ function bTrack(){
   const {lv, page} = B, here = [...new Set($$('#bframe [data-f]').map(el => el.dataset.f))];
   $$('#bframe [data-f]').forEach(el => el.classList.toggle('bhit', B.found.includes(el.dataset.f)));
   $('#bstep').textContent = lv.pages[page].title + ' · ' + B.found.length + ' of ' + B.n + ' red flags';
-  $('#btrack').innerHTML = `<span>Flags found on this page: <b>${here.filter(k => B.found.includes(k)).length}</b></span><span>Pages left: <b>${Object.keys(lv.pages).length - B.visited.size}</b></span>`;
+  $('#btrack').innerHTML = `<span>Flags found on this page: <b>${here.filter(k => B.found.includes(k)).length}</b></span><span>Page <b>${bOrder(lv).indexOf(page) + 1}</b> of ${bOrder(lv).length}</span>`;
+  const nxt = bNext();
+  $('#bdone').textContent = nxt ? 'Next: ' + lv.pages[nxt].title + ' →' : 'Finish and see my results';
   $('#blives').innerHTML = '<span>♥</span>'.repeat(B.lives) + '<span class="lost">♡</span>'.repeat(3 - B.lives);
   $('#blives').setAttribute('aria-label', 'Lives: ' + B.lives + ' of 3');
-  $('#bcount').textContent = 'Use it like the real thing: buttons and links move you on. Tap anything suspicious (text, names, numbers, the address bar) to flag it. Tapping something normal costs a life.';
+  $('#bcount').textContent = 'Use it like the real thing: buttons and links move you on. Tap anything suspicious (text, names, numbers, the address bar) to flag it. Tapping something normal costs a life. When you have checked this page, press Next.';
 }
 function bFlag(el){
   const id = el.dataset.f; if (B.found.includes(id)) return;
@@ -854,7 +856,9 @@ $('#bplay').addEventListener('click', e => {
 $('#bplay').addEventListener('keydown', e => { const el = e.target.closest('#bframe [data-f]'); if (el && B && !B.over && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); bFlag(el); } });
 // Typing into a password, PIN, card or OTP field ends the level at once. The value is wiped and never leaves the page.
 $('#bpage').addEventListener('input', e => { const k = e.target.dataset.kind; if (!B || B.over || !k || k === 'text') return; e.target.value = ''; bOver('typed:' + k); });
-$('#bdone').onclick = () => { if (B && !B.over) bOver('done'); };
+const bOrder = lv => Object.keys(lv.pages);  // pages are listed in the order the scam unfolds
+const bNext = () => { const o = bOrder(B.lv); return o[o.indexOf(B.page) + 1]; };
+$('#bdone').onclick = () => { if (!B || B.over) return; const n = bNext(); if (!n) return bOver('done'); B.page = n; bRender(); $('#bframe').scrollIntoView({block:'nearest'}); };
 function bOver(how){
   B.over = true; $$('#bpage input').forEach(i => i.value = '');
   const r = {id:B.lv.id, f:B.found.length, n:B.n, w:B.wrong, found:B.found.slice()};
@@ -928,7 +932,7 @@ $('#fmarkgo').onclick = () => { const t = cleanTxt($('#f-text').value).slice(0, 
   FM = {chunks:chunkPlain(t), marks:{}}; $('#fmsg').textContent = ''; $('#fmarkbox').hidden = false; renderMarker(); };
 $('#f-text').addEventListener('input', () => { $('#fwarn').innerHTML = warnHtml(piiCheck([['The message', $('#f-text').value]]));
   if (!$('#fmarkbox').hidden){ $('#fmarkbox').hidden = true; FM = {chunks:[], marks:{}}; $('#fmsg').textContent = 'The message changed, so mark the flags again.'; } });
-$('#fmark').addEventListener('click', e => { const b = e.target.closest('button[data-k]'); if (!b) return; const k = b.dataset.k;
+$('#fmark').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (!b) return; const k = b.dataset.k;
   if (k in FM.marks) delete FM.marks[k]; else if (Object.keys(FM.marks).length >= 5) return $('#fmsg').textContent = 'Five flags at most.'; else FM.marks[k] = '';
   $('#fmsg').textContent = ''; renderMarker(); });
 $('#freas').addEventListener('input', e => { if (e.target.dataset.k) FM.marks[e.target.dataset.k] = e.target.value; });
@@ -1596,7 +1600,7 @@ $('#ademo').onclick = () => { ADMIN = true; renderAdmin(); };
 $('#areset').onclick = () => { seedDemo(true); setAp(AP); };
 let AP = 'review';
 function setAp(n){ AP = n; $$('[data-ap]').forEach(b => b.setAttribute('aria-selected', b.dataset.ap === n)); $$('[data-apane]').forEach(p => p.hidden = p.dataset.apane !== n);
-  ({review:adminReview, cases:adminCases, events:adminEvents, stats:adminStats})[n](); }
+  ({review:adminReview, cases:adminCases, events:adminEvents})[n](); }
 $$('[data-ap]').forEach(b => b.onclick = () => setAp(b.dataset.ap));
 const evName = id => { const e = store.get('events', []).find(x => x.id === id); return e ? e.name : 'an event'; };
 async function adminReview(){
@@ -1691,12 +1695,6 @@ $('#a-events').addEventListener('click', async e => {
     const mine = store.get('entries', []), m = mine.find(y => y.fingerprint === x.fingerprint && y.event_id === x.event_id); if (m){ Object.assign(m, patch); store.set('entries', mine); } }
   adminEvents();
 });
-async function adminStats(){
-  const s = online() ? await BE.adminStats().catch(() => null) : {players:1, plays_today:+!!store.get('days', {})[TODAY] + +!!store.get('fdays', {})[TODAY], open_cases:store.get('cases', []).filter(c => !c.closed && !(c.ok !== undefined)).length,
-    waiting_chats:store.get('cases', []).filter(c => c.src === 'chat' && !c.human && !ended(c)).length, review_items:store.get('make', []).filter(m => !m.live && !m.rejected).length};
-  $('#a-stats').innerHTML = s ? `<div class="stats">${[['players','players'],['plays_today','plays today'],['open_cases','open cases'],['waiting_chats','chats waiting'],['review_items','items to review']].map(([k,l]) => `<div class="stat"><b>${Number(s[k])}</b><span class="mute">${l}</span></div>`).join('')}</div>
-    <p class="small mute">Counts only. Report numbers per person are never shown or ranked.</p>` : '<p class="mute">Couldn\'t load usage.</p>';
-}
 
 /* ============ optional email sign-in (backend mode) ============ */
 // Players stay anonymous by default. Linking an email upgrades the same anonymous account, so nothing is lost.

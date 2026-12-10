@@ -78,7 +78,7 @@ Games are the hook and the "booster". Reporting and help are the safety net. Con
 - One-off safety games fade fast. In a 2025 study of 11,759 people, a game's effect was gone after about **9 days**, but short repeated "boosters" kept it alive.
 - A daily game *is* a booster. We pitch it as the hook and the habit, not as a cure, and we plan to measure actions (help requests, reports, ScamShield clicks), not just scores.
 
-**Today's set:** one button plays Reportle → Flagle → Real or fake? back to back. At the end you get **one share card** with a row per game. It's built for sharing in class group chats, the way Wordle spread.
+**Today's set:** after each game, a button takes you on to the next one, so you can play Reportle → Flagle → Real or fake? back to back. At the end you get **one share card** with a row per game. It's built for sharing in class group chats, the way Wordle spread.
 
 #### Reportle (the original idea)
 - **How it plays:** 7 online "traps" a day, 25 seconds each. You type one answer: a red flag, a safe move or a kind reply.
@@ -107,13 +107,13 @@ Games are the hook and the "booster". Reporting and help are the safety net. Con
 
   | Level | What you click through | Based on |
   |---|---|---|
-  | ShopNova sale | A fake online shop from a social media ad: countdown, self-made "Verified" badge, identical reviews, bank-transfer-only checkout, an OTP request | SPF advisory on phishing via fake ads (Sep 2024) |
+  | ShopNova 12.12 sale | A copycat of a big online store (header, vouchers, flash deals, product page with seller card and ratings, card checkout, a bank OTP pop-up). The giveaways are small: a look-alike domain, a 16-day-old "official store", same-day reviews, a Hong Kong payment processor in the small print, and an OTP message for USD 1,249 instead of S$34.90 | SPF advisory on phishing via fake ads (Sep 2024) |
   | The keen buyer | A marketplace chat with a "buyer" who has "already paid", a fake payment email, a fake bank page, and an OTP message that actually says *add payee and send S$1,980* | SPF advisory on fake buyers on online marketplaces (Feb 2025) |
   | The officer on the call | A chat-app video call from "the bank", handed over to a fake police inspector with a warrant, a "safety account", secrecy, an .apk link, then a banking-app transfer screen | SPF advisory on government official impersonation via WhatsApp calls (Aug 2025) |
   | The anniversary giveaway | A copycat café page's giveaway post with planted "I got mine!" comments, a 9-day-old page, a "delivery fee" DM and a claim page with a hidden subscription | SPF advisory on lucky draw scams (Jul 2026) |
   | The "leaked" interview | A cloned news site with a deepfake minister video pushing an "AI trading platform", then a sign-up and deposit page with an "account manager" | SPF advisory on investment scams using fake ads with office holders (Apr 2025) |
 
-- **How it plays:** use it like the real thing. Buttons and links move you on; tap anything that gives it away (the address, a name, a number, a sentence). Tapping something normal costs a life.
+- **How it plays:** use it like the real thing. Buttons and links move you on; tap anything that gives it away (the address, a name, a number, a sentence). Tapping something normal costs a life. When you've checked a page, the **Next** button beside it takes you to the next step of the scam; on the last page it becomes **Finish and see my results**.
 - **Safety rules:** a permanent "Training simulation" banner, and nothing typed is ever sent or saved. Typing a password, PIN, card number or OTP **ends the level immediately** with "This is where your … would have been stolen."
 - **Hosting:** the mock-ups are never hosted as their own pages, use fictional brands and people only, and each level links to the advisory it's based on.
 - **Demo mode:** the other levels can be played as practice (not counted), handy for presentations.
@@ -206,7 +206,6 @@ Players write Reportle traps, Flagle messages and Real or fake? pairs, and can *
   - **Review queue:** oldest first, showing the rating gate.
   - **Cases:** assign helpers and record each step.
   - **Events:** create events and join codes, and review Scam Spotter entries.
-  - **Usage:** simple counts only.
 - **Sign-in:** in the real service, staff use invite-only accounts with **two-step sign-in**, and every action is logged. In demo mode you pick a role, and sample cases and events are pre-loaded so you can show it.
 
 ---
